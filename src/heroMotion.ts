@@ -62,8 +62,15 @@ const entrances: Record<HeroId, Entrance> = {
   },
 }
 
-export const HEADER_GLITCH_SEQUENCE = ['LEMON-2', 'DAY-2', 'LEMON-0', 'DAY-1', 'LEMON-4', 'DAY-2', 'LEMON-1', 'DAY-0', 'LEMON-3']
-export const HEADER_GLITCH_INTERVAL_MS = 1300
+export const HEADER_GLITCH_SEQUENCE: readonly (readonly string[])[] = [
+  ['LEMON-0', 'LEMON-3'],
+  ['DAY-2', 'LEMON-1'],
+  ['LEMON-2', 'DAY-0', 'DAY-1'],
+  ['LEMON-4', 'LEMON-1'],
+  ['DAY-2', 'LEMON-0', 'LEMON-2'],
+  ['LEMON-1', 'LEMON-3', 'DAY-0'],
+]
+export const HEADER_GLITCH_INTERVAL_MS = 650
 export const HEADER_GLITCH_DURATION_MS = 90
 
 function scaleTranslations(target: Record<string, number | number[]>, unit: number) {

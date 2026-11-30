@@ -18,7 +18,7 @@ export default function MobileHero() {
   const [buttonReady, setButtonReady] = useState(false)
   const [live, setLive] = useState(false)
   const [inView, setInView] = useState(true)
-  const [glitch, setGlitch] = useState<{ letter: string; version: number } | null>(null)
+  const [glitch, setGlitch] = useState<{ letters: readonly string[]; version: number } | null>(null)
   const [strawReplay, setStrawReplay] = useState(0)
   const [strawDropping, setStrawDropping] = useState(false)
   const reduceMotion = useReducedMotion() === true
@@ -80,14 +80,14 @@ export default function MobileHero() {
     const pulse = () => {
       if (document.visibilityState === 'visible') {
         const step = glitchStep.current++
-        const letter = HEADER_GLITCH_SEQUENCE[step % HEADER_GLITCH_SEQUENCE.length]
-        setGlitch({ letter, version: step + 1 })
-        if (letter === 'DAY-2') { setStrawReplay(value => value + 1); setStrawDropping(true) }
+        const letters = HEADER_GLITCH_SEQUENCE[step % HEADER_GLITCH_SEQUENCE.length]
+        setGlitch({ letters, version: step + 1 })
+        if (letters.includes('DAY-2')) { setStrawReplay(value => value + 1); setStrawDropping(true) }
         resetTimer = window.setTimeout(() => setGlitch(null), HEADER_GLITCH_DURATION_MS + 20)
       }
       pulseTimer = window.setTimeout(pulse, HEADER_GLITCH_INTERVAL_MS)
     }
-    pulseTimer = window.setTimeout(pulse, 550)
+    pulseTimer = window.setTimeout(pulse, 450)
     return () => { window.clearTimeout(pulseTimer); window.clearTimeout(resetTimer) }
   }, [live, reduceMotion, inView])
 
@@ -111,10 +111,10 @@ export default function MobileHero() {
             <span className={`mobile-hero-word mobile-hero-word-${word.toLowerCase()}`} data-node-id={word === 'LEMON' ? '0:10' : '0:7'} aria-hidden="true" key={word}>
               {HERO_LETTERS[word].map((letter, index) => {
                 const id = `${word}-${index}`
-                const flashing = glitch?.letter === id
+                const flashing = glitch?.letters.includes(id)
                 return (
                   <motion.span className="mobile-hero-letter" key={id} style={{ left: `${letter.left}%`, top: `${letter.top}%`, width: `${letter.width}%`, height: `${letter.height}%` }} {...textReveal(word, index, ready, reduceMotion, unit)}>
-                    <span className="mobile-hero-glyph" key={flashing ? glitch.version : 0} data-glitch={flashing}>
+                    <span className="mobile-hero-glyph" key={flashing ? (glitch?.version ?? 0) : 0} data-glitch={flashing}>
                       <img src={letter.src} alt="" />
                     </span>
                   </motion.span>
