@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent, FormEvent } from 'react'
 import './App.css'
+import MobileHero from './MobileHero'
 
 type Category = 'Food & drinks' | 'Yellow moments' | 'Kind gestures'
 type Story = {
@@ -154,6 +155,7 @@ function App() {
       </header>
 
       <main id="top">
+        <MobileHero />
         <section className="hero section" id="celebrate">
           <div className="hero-grid container">
             <div className="hero-copy">
