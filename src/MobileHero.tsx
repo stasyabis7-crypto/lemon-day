@@ -6,7 +6,7 @@ import lemonFace from './assets/figma-hero/lemon-face-holographic.webp'
 import lemonLeaf from './assets/figma-hero/lemon-date.webp'
 import lemonTop from './assets/figma-hero/lemon-top.webp'
 import straw from './assets/figma-hero/straw.svg'
-import { getHeroMotion, getStrawDropMotion, textReveal, HERO_ENTRANCE_MS, HERO_FLICKER, HERO_FLICKER_LOW_POINT } from './heroMotion'
+import { getHeroMotion, getStrawDropMotion, textReveal, HERO_ENTRANCE_MS, HERO_REVEAL_DELAY, HERO_STRAW_REPLAY } from './heroMotion'
 import { HERO_LETTERS } from './heroLetters'
 import './MobileHero.css'
 
@@ -81,14 +81,13 @@ export default function MobileHero() {
 
   useEffect(() => {
     if (!live || reduceMotion || !inView || !pageVisible) return
-    const y = HERO_FLICKER['DAY-2']
     let timer = 0
     const replay = () => {
       setStrawReplay(value => value + 1)
       setStrawDropping(true)
-      timer = window.setTimeout(replay, y.periodMs)
+      timer = window.setTimeout(replay, HERO_STRAW_REPLAY.periodMs)
     }
-    timer = window.setTimeout(replay, y.delayMs + y.periodMs * HERO_FLICKER_LOW_POINT)
+    timer = window.setTimeout(replay, HERO_STRAW_REPLAY.delayMs)
     return () => window.clearTimeout(timer)
   }, [live, reduceMotion, inView, pageVisible])
 
@@ -96,7 +95,7 @@ export default function MobileHero() {
   if (!isMobile) return null
 
   return (
-    <section ref={heroRef} className="mobile-hero" aria-labelledby="mobile-hero-title" data-live={live && !reduceMotion} data-visible={inView && pageVisible}>
+    <section ref={heroRef} className="mobile-hero" aria-labelledby="mobile-hero-title" data-live={ready && !reduceMotion} data-visible={inView && pageVisible} style={{ '--hero-motion-delay': `${HERO_REVEAL_DELAY}s` } as CSSProperties}>
       <svg className="mobile-hero-backdrop" viewBox="0 0 390 872" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0H390V634A105 105 0 0 1 285 739H133C61.1364 739 2.28239 796.1106 .122054 867.942L0 872V0Z" fill="#314cd9" />
       </svg>
@@ -112,12 +111,9 @@ export default function MobileHero() {
             <span className={`mobile-hero-word mobile-hero-word-${word.toLowerCase()}`} data-node-id={word === 'LEMON' ? '0:10' : '0:7'} aria-hidden="true" key={word}>
               {HERO_LETTERS[word].map((letter, index) => {
                 const id = `${word}-${index}`
-                const flicker = HERO_FLICKER[id]
                 return (
                   <motion.span className="mobile-hero-letter" key={id} style={{ left: `${letter.left}%`, top: `${letter.top}%`, width: `${letter.width}%`, height: `${letter.height}%` }} {...textReveal(word, index, ready, reduceMotion, unit)}>
-                    <span className="mobile-hero-glyph" style={{ '--glyph-period': `${flicker.periodMs}ms`, '--glyph-delay': `${flicker.delayMs}ms` } as CSSProperties}>
-                      <img src={letter.src} alt="" />
-                    </span>
+                    <img className="mobile-hero-glyph" src={letter.src} alt="" />
                   </motion.span>
                 )
               })}
@@ -166,9 +162,11 @@ export default function MobileHero() {
 
         <div className="mobile-hero-rotated mobile-hero-final-leaf" data-node-id="0:15" aria-hidden="true">
           <div className="mobile-hero-image-base">
-            <motion.div className="mobile-hero-image-motion" {...animated('leaf')}>
-              <img src={lemonLeaf} width="1448" height="1086" alt="" />
-            </motion.div>
+            <div className="mobile-hero-drift mobile-hero-drift-leaf">
+              <motion.div className="mobile-hero-image-motion" {...animated('leaf')}>
+                <img src={lemonLeaf} width="1448" height="1086" alt="" />
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>
