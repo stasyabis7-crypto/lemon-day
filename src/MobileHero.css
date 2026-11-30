@@ -1,11 +1,4 @@
 @font-face {
-  font-family: 'Palette Mosaic';
-  src: url('/fonts/palette-mosaic.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Onest';
   src: url('/fonts/onest-regular.ttf') format('truetype');
   font-style: normal;
@@ -37,10 +30,12 @@
   .mobile-hero-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .mobile-hero-blue { position: absolute; inset: 0 auto auto 0; z-index: 1; width: 100%; height: 84.7477064%; overflow: clip; isolation: isolate; border-bottom-right-radius: 26.9230769% 14.2083897%; }
   .mobile-hero-title { display: contents; }
-  .mobile-hero-word { position: absolute; left: 5.3846154%; width: 90.5128205%; margin: 0; color: #faed7c; font-family: 'Palette Mosaic', sans-serif; font-size: min(24.6153846cqw, 11.0091743cqh); font-weight: 400; line-height: .98; letter-spacing: 0; text-align: center; white-space: nowrap; }
+  .mobile-hero-word { position: absolute; left: 50.6410256%; width: min(90.5128205cqw, 40.4816514cqh); height: min(24.1025641cqw, 10.7798165cqh); margin: 0; transform: translateX(-50%); }
   .mobile-hero-word-lemon { top: 29.2286874%; z-index: 4; }
   .mobile-hero-word-day { top: 44.3843031%; z-index: 1; }
-  .mobile-hero-letter, .mobile-hero-glyph { display: inline-block; transform-origin: center; }
+  .mobile-hero-letter { display: block; position: absolute; transform-origin: center; }
+  .mobile-hero-glyph { display: block; width: 100%; height: 100%; transform-origin: center; }
+  .mobile-hero-glyph img { display: block; width: 100%; height: 100%; max-width: none; }
   .mobile-hero-caption-position { position: absolute; z-index: 5; left: 50.1282051%; top: 16.6441137%; width: min(27.9487179cqw, 12.5000000cqh); transform: translateX(-50%); }
   .mobile-hero-caption { margin: 0; color: #fff; font-family: 'Onest', sans-serif; font-size: min(5.1282051cqw, 2.2935780cqh); font-weight: 400; line-height: 1.3; text-align: center; white-space: nowrap; }
   .mobile-hero-caption span { display: block; }
@@ -70,7 +65,7 @@
   .mobile-hero[data-live="true"] .mobile-hero-drift-face { animation: hero-drift-face 9.4s ease-in-out infinite; }
   .mobile-hero[data-live="true"] .mobile-hero-drift-top { animation: hero-drift-top 7.8s ease-in-out infinite; }
   .mobile-hero[data-visible="false"] .mobile-hero-drift { animation-play-state: paused; }
-  .mobile-hero-glyph[data-glitch="true"] { animation: hero-glyph-jolt 180ms steps(1, end) both; }
+  .mobile-hero-glyph[data-glitch="true"] { animation: hero-glyph-jolt 90ms steps(1, end) both; }
 }
 @keyframes hero-drift-date {
   0%, 100% { transform: translate(0, 0) rotate(0); }

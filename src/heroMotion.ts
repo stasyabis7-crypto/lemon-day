@@ -63,6 +63,8 @@ const entrances: Record<HeroId, Entrance> = {
 }
 
 export const HEADER_GLITCH_SEQUENCE = ['LEMON-2', 'DAY-2', 'LEMON-0', 'DAY-1', 'LEMON-4', 'DAY-2', 'LEMON-1', 'DAY-0', 'LEMON-3']
+export const HEADER_GLITCH_INTERVAL_MS = 1300
+export const HEADER_GLITCH_DURATION_MS = 90
 
 function scaleTranslations(target: Record<string, number | number[]>, unit: number) {
   return Object.fromEntries(Object.entries(target).map(([key, value]) => {
@@ -103,6 +105,6 @@ export function getStrawDropMotion(unit: number, reduceMotion: boolean): MotionP
     transformTemplate,
     initial: { opacity: 0, x: 18 * unit, y: -70 * unit, rotate: 18 },
     animate: { opacity: [0, 0, 1, 1, 1], x: [18 * unit, 18 * unit, -unit, 0, 0], y: [-70 * unit, -70 * unit, 3 * unit, -2 * unit, 0], rotate: [18, 18, -3, 1, 0] },
-    transition: { duration: .68, times: [0, .18, .72, .9, 1], ease: ['linear', 'easeOut', 'easeInOut', 'easeInOut'], repeat: 0 },
+    transition: { duration: .68, times: [0, .1, .72, .9, 1], ease: ['linear', 'easeOut', 'easeInOut', 'easeInOut'], repeat: 0 },
   }
 }

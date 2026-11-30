@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import lemonDate from './assets/figma-hero/lemon-date.webp'
-import lemonFace from './assets/figma-hero/lemon-face.webp'
+import lemonDate from './assets/figma-hero/lemon-date-holographic.webp'
+import lemonFace from './assets/figma-hero/lemon-face-holographic.webp'
+import lemonLeaf from './assets/figma-hero/lemon-date.webp'
 import lemonTop from './assets/figma-hero/lemon-top.webp'
 import straw from './assets/figma-hero/straw.svg'
-import { getHeroMotion, getStrawDropMotion, textReveal, HEADER_GLITCH_SEQUENCE } from './heroMotion'
+import { getHeroMotion, getStrawDropMotion, textReveal, HEADER_GLITCH_SEQUENCE, HEADER_GLITCH_INTERVAL_MS, HEADER_GLITCH_DURATION_MS } from './heroMotion'
+import { HERO_LETTERS } from './heroLetters'
 import './MobileHero.css'
 
 export default function MobileHero() {
@@ -56,7 +58,6 @@ export default function MobileHero() {
     const images = Array.from(heroRef.current?.querySelectorAll('img') ?? [])
     const assets = images.map(image => image.decode())
     assets.push(
-      document.fonts.load('96px "Palette Mosaic"').then(() => undefined),
       document.fonts.load('20px "Onest"').then(() => undefined),
       document.fonts.load('700 20px "Onest"').then(() => undefined),
     )
@@ -82,11 +83,11 @@ export default function MobileHero() {
         const letter = HEADER_GLITCH_SEQUENCE[step % HEADER_GLITCH_SEQUENCE.length]
         setGlitch({ letter, version: step + 1 })
         if (letter === 'DAY-2') { setStrawReplay(value => value + 1); setStrawDropping(true) }
-        resetTimer = window.setTimeout(() => setGlitch(null), 190)
+        resetTimer = window.setTimeout(() => setGlitch(null), HEADER_GLITCH_DURATION_MS + 20)
       }
-      pulseTimer = window.setTimeout(pulse, 2600)
+      pulseTimer = window.setTimeout(pulse, HEADER_GLITCH_INTERVAL_MS)
     }
-    pulseTimer = window.setTimeout(pulse, 900)
+    pulseTimer = window.setTimeout(pulse, 550)
     return () => { window.clearTimeout(pulseTimer); window.clearTimeout(resetTimer) }
   }, [live, reduceMotion, inView])
 
@@ -108,12 +109,14 @@ export default function MobileHero() {
         <h1 className="mobile-hero-title" id="mobile-hero-title" aria-label="LEMON DAY">
           {(['DAY', 'LEMON'] as const).map(word => (
             <span className={`mobile-hero-word mobile-hero-word-${word.toLowerCase()}`} data-node-id={word === 'LEMON' ? '0:10' : '0:7'} aria-hidden="true" key={word}>
-              {Array.from(word).map((letter, index) => {
+              {HERO_LETTERS[word].map((letter, index) => {
                 const id = `${word}-${index}`
                 const flashing = glitch?.letter === id
                 return (
-                  <motion.span className="mobile-hero-letter" key={id} {...textReveal(word, index, ready, reduceMotion, unit)}>
-                    <span className="mobile-hero-glyph" key={flashing ? glitch.version : 0} data-glitch={flashing}>{letter}</span>
+                  <motion.span className="mobile-hero-letter" key={id} style={{ left: `${letter.left}%`, top: `${letter.top}%`, width: `${letter.width}%`, height: `${letter.height}%` }} {...textReveal(word, index, ready, reduceMotion, unit)}>
+                    <span className="mobile-hero-glyph" key={flashing ? glitch.version : 0} data-glitch={flashing}>
+                      <img src={letter.src} alt="" />
+                    </span>
                   </motion.span>
                 )
               })}
@@ -163,7 +166,7 @@ export default function MobileHero() {
         <div className="mobile-hero-rotated mobile-hero-final-leaf" data-node-id="0:15" aria-hidden="true">
           <div className="mobile-hero-image-base">
             <motion.div className="mobile-hero-image-motion" {...animated('leaf')}>
-              <img src={lemonDate} width="1448" height="1086" alt="" />
+              <img src={lemonLeaf} width="1448" height="1086" alt="" />
             </motion.div>
           </div>
         </div>
