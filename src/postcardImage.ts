@@ -2,6 +2,8 @@ import blue from './assets/postcards/blue-lemons.webp'
 import yellow from './assets/postcards/yellow-lemons.webp'
 import slices from './assets/postcards/lemon-slices.webp'
 import type { LemonMood } from './lemonMoods'
+import { moodPhrase } from './lemonMoods'
+import { siteLink } from './sharing'
 
 export const postcardDesigns = [
   { src: blue, label: 'Lemons on blue' },
@@ -28,7 +30,7 @@ const images = new Map<string, Promise<HTMLImageElement>>()
 export function loadImage(src: string) {
   if (!images.has(src)) images.set(src, new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image()
-    image.onload = () => resolve(image)
+    image.onload = () => { image.decode().then(() => resolve(image)).catch(() => resolve(image)) }
     image.onerror = () => { images.delete(src); reject(new Error('Could not load this image.')) }
     image.src = src
   }))
@@ -149,11 +151,52 @@ export async function renderPostcard(draft: PostcardDraft, aspect = 2 / 3, viewp
 }
 
 export async function renderLemonReward(mood: LemonMood) {
-  const image = await loadImage(mood.image)
+  const [image] = await Promise.all([
+    loadImage(mood.image),
+    document.fonts.load('400 38px Onest'),
+    document.fonts.load('700 78px Onest'),
+  ])
   const canvas = document.createElement('canvas')
-  canvas.width = 1080; canvas.height = Math.round(1080 * image.naturalHeight / image.naturalWidth)
+  canvas.width = 1080; canvas.height = 1920
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Could not prepare your mood image')
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+  ctx.fillStyle = '#314cd9'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'alphabetic'
+  ctx.fillStyle = '#faed7c'
+  ctx.font = '700 80px Onest, sans-serif'
+  ctx.fillText('LEMON DAY', 540, 160)
+  ctx.fillStyle = '#fff'
+  ctx.font = '700 28px Onest, sans-serif'
+  ctx.fillText('MY MOOD TODAY', 540, 220)
+
+  const scale = Math.min(880 / image.naturalWidth, 950 / image.naturalHeight)
+  const imageWidth = image.naturalWidth * scale
+  const imageHeight = image.naturalHeight * scale
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(image, (1080 - imageWidth) / 2, 280 + (950 - imageHeight) / 2, imageWidth, imageHeight)
+
+  ctx.font = '400 42px Onest, sans-serif'
+  ctx.fillText('Today I’m', 540, 1290)
+  ctx.fillStyle = '#faed7c'
+  let nameSize = 78
+  do {
+    ctx.font = `700 ${nameSize}px Onest, sans-serif`
+    if (ctx.measureText(moodPhrase(mood)).width <= 880) break
+    nameSize -= 2
+  } while (nameSize > 54)
+  ctx.fillText(moodPhrase(mood), 540, 1400)
+
+  ctx.fillStyle = '#fff'
+  ctx.font = '400 38px Onest, sans-serif'
+  const description = wrapPostcardText(ctx, mood.description, 820)
+  description.forEach((line, index) => ctx.fillText(line, 540, 1505 + index * 54))
+  ctx.font = '700 30px Onest, sans-serif'
+  ctx.fillText('Find your lemon mood', 540, 1760)
+  const link = new URL(siteLink())
+  ctx.font = '400 28px Onest, sans-serif'
+  ctx.fillText(`${link.host}${link.pathname}`, 540, 1820)
   return pngFile(canvas, `lemon-day-${mood.id}-mood.png`)
 }

@@ -1,0 +1,5 @@
+{
+  "method": "Built-in image_gen transparent background edit",
+  "prompt": "Use case: background-extraction. Edit target: the attached existing lemon mascot illustration. Remove ONLY the off-white paper background and make it fully transparent, including empty gaps between the arms, legs, props and leaf. Keep the entire original mascot and its props exactly as in the input: same pose, composition, proportions, face, colours, hand drawn texture, black limbs, leaf, accessories and pink accent strokes. Preserve all intentional white details INSIDE the character, especially eyes, book pages, shoe soles and wheels. No redraw, no new objects, no changes to expression, no added text, no shadows, no outlines, no checkerboard baked into pixels. Full original figure and props, uncropped, centred on a square canvas. Output a true RGBA PNG with clean transparent background.",
+  "assets": ["skater", "music-lover", "roller", "bookworm", "ukulele", "photographer", "artist", "dreamer", "tennis", "sunny"]
+}

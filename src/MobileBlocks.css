@@ -6,6 +6,8 @@
 .recipe-artwork { width: 100%; height: 100%; position: relative; overflow: hidden; }
 .recipe-artwork-inner { position: absolute; inset: 0; transform: rotate(180deg); }
 .recipe-artwork img { position: absolute; max-width: none; pointer-events: none; }
+.recipe-artwork[data-fade=true] img { opacity: 0; transition: opacity .35s ease; }
+.recipe-artwork[data-fade=true][data-ready=true] img { opacity: 1; }
 .recipe-artwork-tea img { width: 191.76%; height: 224.25%; left: -44.99%; top: -64.42%; }
 .recipe-artwork-pasta img { width: 100%; height: 100%; inset: 0; object-fit: cover; }
 .recipe-artwork-cups img { width: 136.89%; height: 205.34%; left: -17.38%; top: -51.6%; }
@@ -38,7 +40,7 @@
   .challenge-checkbox img { width: 100%; height: 100%; }
   .mobile-challenge-choice[data-checked=true] .challenge-checkbox img { animation: challenge-tick .3s ease-out; }
   .challenge-progress { position: absolute; z-index: 4; left: 37.1794872%; top: 88.3468835%; width: 25.6410256%; height: 4.1025641cqw; overflow: hidden; border-radius: 999px; background: #fff; }
-  .challenge-progress span { display: block; width: 100%; height: 100%; background: #ff42d0; border-radius: inherit; transform-origin: left center; }
+  .challenge-progress span { display: block; width: 0; height: 100%; background: #ff42d0; border-radius: inherit; }
   .challenge-progress-count { position: absolute; z-index: 4; left: 5%; top: 92.1409214%; width: 90%; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; text-align: center; font-size: 5.1282051cqw; line-height: 1.3; }
   .challenge-reward-link { min-height: 44px; top: 90.9214092%; font-size: max(16px, 4.3589744cqw); text-decoration: underline; text-underline-offset: 4px; }
   .mobile-challenge-choice:focus-within { outline: 3px solid #faed7c; outline-offset: 4px; }

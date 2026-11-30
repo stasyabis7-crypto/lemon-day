@@ -1,11 +1,10 @@
 .success-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overflow: hidden; background: transparent; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
 .success-dialog[open] { display: flex; align-items: flex-end; }
 .success-dialog::backdrop { background: #314cd9a6; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.success-card { position: relative; z-index: 1; flex: none; width: 100%; max-height: 96svh; max-height: 96dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 38px 24px max(26px, env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; background: #fff; text-align: center; box-shadow: 0 -12px 60px #15258333; animation: success-sheet-in .34s cubic-bezier(.2, .75, .2, 1) both; transition: transform .2s ease-out; }
+.success-card { position: relative; z-index: 1; flex: none; width: 100%; max-height: 96svh; max-height: 96dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 38px 24px max(26px, env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; background: #fff; text-align: center; box-shadow: 0 -12px 60px #15258333; }
 .success-grab { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 52px; touch-action: none; user-select: none; cursor: grab; }
 .success-handle { position: absolute; top: 12px; left: calc(50% - 22px); width: 44px; height: 5px; border-radius: 999px; background: #d9dbe4; }
 .success-close { position: absolute; top: 10px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #27362c; }
-.success-dialog[data-closing=true] .success-card { animation: success-sheet-out .18s ease-in both; pointer-events: none; }
 .success-kicker { display: inline-flex; margin: 18px 0 0; padding: 6px 12px; border-radius: 999px; background: #eef1ff; color: #314cd9; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .success-lemon { width: min(72vw, 300px); max-width: 100%; height: auto; max-height: 34dvh; margin: 12px auto 20px; object-fit: contain; }
 .success-card h2 { margin: 0 0 14px; color: #27362c; font-size: clamp(28px, 7.7vw, 38px); line-height: 1.12; font-weight: 700; letter-spacing: -1.2px; }
@@ -16,12 +15,5 @@
 .success-status { margin: 0; font-size: 14px; line-height: 1.45; }
 .success-status:not(:empty) { margin-top: 16px; }
 .success-card .share-fallback { margin-top: 12px; }
-.celebration-burst { position: fixed; z-index: 2; inset: 0; pointer-events: none; overflow: hidden; }
-.celebration-particle { position: absolute; left: 0; top: 0; aspect-ratio: 4 / 3; transform-origin: center; pointer-events: none; }
-.celebration-particle img { width: 100%; height: auto; }
-.celebration-leaf { overflow: hidden; aspect-ratio: 1.5; }
-.celebration-leaf img { position: absolute; width: 241.3333333%; max-width: none; left: -141.3333333%; top: 0; }
+.celebration-burst { position: fixed; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (max-height: 700px) { .success-card { padding-top: 24px; } .success-kicker { margin-top: 22px; } .success-card h2 { font-size: 28px; } .success-card > p:not(.success-kicker):not(.success-status) { margin-bottom: 18px; font-size: 16px; } }
-@keyframes success-sheet-in { from { transform: translateY(100%); } to { transform: translateY(var(--sheet-drag-offset, 0px)); } }
-@keyframes success-sheet-out { from { transform: translateY(var(--sheet-drag-offset, 0px)); } to { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { .success-card { animation: none !important; transition: none; } }

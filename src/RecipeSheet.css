@@ -1,7 +1,7 @@
 .recipe-sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #27362c; overflow: hidden; font-family: 'Onest', system-ui, sans-serif; }
 .recipe-sheet[open] { display: flex; align-items: flex-end; }
-.recipe-sheet::backdrop { background: rgb(10 19 66 / .42); backdrop-filter: blur(3px); animation: sheet-backdrop-in .24s ease; }
-.recipe-sheet-panel { display: flex; flex-direction: column; width: 100%; max-height: 92svh; max-height: 92dvh; background: #fff; border-radius: 32px 32px 0 0; overflow: hidden; box-shadow: 0 -12px 60px rgb(8 18 74 / .16); animation: sheet-in .34s cubic-bezier(.2, .75, .2, 1) both; }
+.recipe-sheet::backdrop { background: rgb(10 19 66 / .42); backdrop-filter: blur(3px); }
+.recipe-sheet-panel { display: flex; flex-direction: column; width: 100%; max-height: 92svh; max-height: 92dvh; background: #fff; border-radius: 32px 32px 0 0; overflow: hidden; box-shadow: 0 -12px 60px rgb(8 18 74 / .16); }
 .recipe-sheet-grab { position: relative; flex: 0 0 48px; display: flex; justify-content: center; padding-top: 12px; touch-action: none; user-select: none; cursor: grab; }
 .recipe-sheet-handle { width: 44px; height: 5px; border-radius: 999px; background: #d9dbe4; }
 .recipe-sheet-close { position: absolute; right: 14px; top: 4px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: transparent; color: #27362c; }
@@ -21,10 +21,3 @@
 .recipe-sheet-method li p { margin: 3px 0 0; color: #27362c; font-size: 16px; line-height: 1.5; }
 .recipe-sheet-footer { flex: 0 0 auto; padding: 14px 7.7% max(18px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #f0f0f3; }
 .recipe-sheet-footer button { display: block; width: 100%; min-height: 56px; padding: 16px; border: 0; border-radius: 999px; background: #faed7c; color: #27362c; font-size: 17px; font-weight: 700; }
-.recipe-sheet[data-closing=true] .recipe-sheet-panel { animation: sheet-out .18s ease-in both; }
-.recipe-sheet[data-closing=true]::backdrop { animation: sheet-backdrop-out .18s ease both; }
-@keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(var(--sheet-drag-offset, 0px)); } }
-@keyframes sheet-out { from { transform: translateY(var(--sheet-drag-offset, 0)); } to { transform: translateY(105%); } }
-@keyframes sheet-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sheet-backdrop-out { to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .recipe-sheet-panel, .recipe-sheet::backdrop { animation: none !important; } }

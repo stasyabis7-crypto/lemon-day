@@ -77,10 +77,10 @@ export function PostcardPreviewSheet({ draft, onBack, onShared }: { draft: Postc
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [fallback, setFallback] = useState('')
+  const [backgroundReady, setBackgroundReady] = useState(false)
   const [size, setSize] = useState(() => ({ width: window.innerWidth, height: window.innerHeight * .96 }))
   const panel = useRef<HTMLDivElement>(null)
-  const { dialogRef, closing, requestClose, grabProps, panelStyle } = useBottomSheet(onBack)
-  const reveal = useBlockReveal()
+  const { dialogRef, closing, opened, requestClose, grabProps, panelStyle } = useBottomSheet(onBack)
   useEffect(() => {
     const element = panel.current
     if (!element) return
@@ -113,12 +113,12 @@ export function PostcardPreviewSheet({ draft, onBack, onShared }: { draft: Postc
     } catch { setStatus('Could not share your postcard. You can still download the PNG.') }
     finally { setBusy(false) }
   }
-  return <dialog ref={dialogRef} className="postcard-sheet" aria-labelledby="postcard-preview-title" data-closing={closing} onCancel={event => { event.preventDefault(); requestClose() }} onClick={event => { if (event.target === event.currentTarget) requestClose() }}>
+  return <dialog ref={dialogRef} className="postcard-sheet" aria-labelledby="postcard-preview-title" data-design={draft.template} data-background-ready={backgroundReady} data-sheet-open={opened && !closing} data-closing={closing} onCancel={event => { event.preventDefault(); requestClose() }} onClick={event => { if (event.target === event.currentTarget) requestClose() }}>
     <div ref={panel} className="postcard-sheet-panel" style={panelStyle}>
     <div className="postcard-sheet-grab" {...grabProps}><span className="postcard-sheet-handle" aria-hidden="true" /><button className="postcard-sheet-close" type="button" onClick={requestClose} aria-label="Close postcard preview" autoFocus><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button></div>
-    <img className="postcard-page-background" src={postcardDesigns[draft.template].src} alt="" />
+    <img className="postcard-page-background" src={postcardDesigns[draft.template].src} data-ready={backgroundReady} decoding="async" onLoad={() => setBackgroundReady(true)} alt="" />
     <div className="postcard-page-top"><h2 id="postcard-preview-title">Your little sunshine</h2></div>
-    <div className="postcard-page-center"><motion.div className="postcard-glass" {...reveal}><p>{postcardText(draft)}</p></motion.div></div>
+    <div className="postcard-page-center"><div className="postcard-glass"><p>{postcardText(draft)}</p></div></div>
     <div className="postcard-page-bottom">
       <div className="postcard-page-status" role="status">{error || status || (!file ? 'Preparing your postcard…' : '')}</div>
       {fallback && <textarea className="share-fallback" aria-label="Message and link to copy" value={fallback} readOnly onFocus={event => event.target.select()} />}

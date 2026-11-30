@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
+import './BottomSheet.css'
 
 export function shouldDismissSheet(distance: number, elapsed: number) {
   return distance >= 90 || (distance > 24 && distance / Math.max(elapsed, 1) > .65)
@@ -11,6 +12,8 @@ export function useBottomSheet(onClose: () => void) {
   const closingRef = useRef(false)
   const pointer = useRef<{ y: number; time: number } | null>(null)
   const [closing, setClosing] = useState(false)
+  const [opened, setOpened] = useState(false)
+  const [dragging, setDragging] = useState(false)
   const [drag, setDrag] = useState(0)
   useEffect(() => {
     const dialog = dialogRef.current
@@ -21,7 +24,11 @@ export function useBottomSheet(onClose: () => void) {
     document.body.style.overflow = 'hidden'
     document.documentElement.style.overflow = 'hidden'
     dialog.showModal()
+    let frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => setOpened(true))
+    })
     return () => {
+      window.cancelAnimationFrame(frame)
       window.clearTimeout(closeTimer.current)
       if (dialog.open) dialog.close()
       document.body.style.overflow = bodyOverflow
@@ -33,12 +40,13 @@ export function useBottomSheet(onClose: () => void) {
     if (closingRef.current) return
     closingRef.current = true
     setClosing(true)
-    closeTimer.current = window.setTimeout(onClose, 180)
+    closeTimer.current = window.setTimeout(onClose, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320)
   }
   const grabProps = {
     onPointerDown(event: PointerEvent<HTMLDivElement>) {
       if ((event.target as HTMLElement).closest('button') || closingRef.current) return
       pointer.current = { y: event.clientY, time: performance.now() }
+      setDragging(true)
       event.currentTarget.setPointerCapture(event.pointerId)
     },
     onPointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -47,12 +55,16 @@ export function useBottomSheet(onClose: () => void) {
     onPointerUp(event: PointerEvent<HTMLDivElement>) {
       const start = pointer.current
       pointer.current = null
+      setDragging(false)
       if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
       if (start && shouldDismissSheet(Math.max(0, event.clientY - start.y), performance.now() - start.time)) requestClose()
       else setDrag(0)
     },
-    onPointerCancel() { pointer.current = null; setDrag(0) },
+    onPointerCancel() { pointer.current = null; setDragging(false); setDrag(0) },
   }
-  const panelStyle = { transform: `translateY(${drag}px)`, '--sheet-drag-offset': `${drag}px` } as CSSProperties
-  return { dialogRef, closing, requestClose, grabProps, panelStyle }
+  const panelStyle = {
+    transform: opened && !closing ? `translateY(${drag}px)` : 'translateY(calc(100% + 2px))',
+    transition: dragging ? 'none' : undefined,
+  } as CSSProperties
+  return { dialogRef, closing, opened, requestClose, grabProps, panelStyle }
 }

@@ -6,13 +6,13 @@ import './RecipeSheet.css'
 
 export default function RecipeSheet({ recipe, onClose, onMade }: { recipe: Recipe; onClose: () => void; onMade: () => void }) {
   const made = useRef(false)
-  const { dialogRef, closing, requestClose, grabProps, panelStyle } = useBottomSheet(() => {
+  const { dialogRef, closing, opened, requestClose, grabProps, panelStyle } = useBottomSheet(() => {
     onClose()
     if (made.current) onMade()
   })
   const titleId = useId()
 
-  return <dialog ref={dialogRef} className="recipe-sheet" id="recipe-sheet" aria-labelledby={titleId} data-closing={closing} onCancel={event => { event.preventDefault(); requestClose() }} onClick={event => { if (event.target === event.currentTarget) requestClose() }}>
+  return <dialog ref={dialogRef} className="recipe-sheet" id="recipe-sheet" aria-labelledby={titleId} data-sheet-open={opened && !closing} data-closing={closing} onCancel={event => { event.preventDefault(); requestClose() }} onClick={event => { if (event.target === event.currentTarget) requestClose() }}>
     <div className="recipe-sheet-panel" style={panelStyle}>
       <div className="recipe-sheet-grab" {...grabProps}>
         <span className="recipe-sheet-handle" aria-hidden="true" />
@@ -23,7 +23,7 @@ export default function RecipeSheet({ recipe, onClose, onMade }: { recipe: Recip
           <p className="recipe-sheet-meta">{recipe.time}<span aria-hidden="true"> · </span>Serves 2</p>
           <h2 id={titleId}>{recipe.title}</h2>
           <p>{recipe.description}</p>
-          <div className="recipe-sheet-art"><RecipeArtwork id={recipe.id} /></div>
+          <div className="recipe-sheet-art"><RecipeArtwork id={recipe.id} fadeIn /></div>
         </div>
         <section className="recipe-sheet-ingredients" aria-label="Ingredients"><h3>What you’ll need</h3><ul>{recipe.ingredients.map(item => <li key={item}>{item}</li>)}</ul></section>
         <section className="recipe-sheet-method" aria-label="Method"><h3>Let’s make it</h3><ol>{recipe.steps.map((step, index) => <li key={step}><span aria-hidden="true">{index + 1}</span><p>{step}</p></li>)}</ol></section>

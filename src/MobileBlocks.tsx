@@ -1,5 +1,5 @@
 import type { Recipe } from './recipes'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useBlockReveal, useRecipeRoll } from './blockMotion'
 import { recipes } from './recipes'
@@ -19,8 +19,9 @@ import './MobileBlocks.css'
 const photos = { tea, pasta, cups: yogurt }
 const buttonLabels = { tea: 'Lemon & ginger tea', pasta: 'Lemon butter pasta', cups: 'No-bake lemon yogurt' }
 
-export function RecipeArtwork({ id }: { id: Recipe['id'] }) {
-  return <div className={`recipe-artwork recipe-artwork-${id}`} aria-hidden="true"><div className="recipe-artwork-inner"><img src={photos[id]} alt="" loading="lazy" decoding="async" /></div></div>
+export function RecipeArtwork({ id, fadeIn = false }: { id: Recipe['id']; fadeIn?: boolean }) {
+  const [ready, setReady] = useState(false)
+  return <div className={`recipe-artwork recipe-artwork-${id}`} data-fade={fadeIn} data-ready={ready} aria-hidden="true"><div className="recipe-artwork-inner"><img src={photos[id]} alt="" loading={fadeIn ? 'eager' : 'lazy'} decoding="async" onLoad={() => setReady(true)} /></div></div>
 }
 
 export function MobileRecipes({ onOpen }: { onOpen: (recipe: Recipe) => void }) {
@@ -63,7 +64,7 @@ export function MobileChallenge({ values, onToggle, onCelebrate }: { values: boo
           {index === 2 && <img className="challenge-sticker challenge-sticker-kindness" src={kindnessSticker} alt="" loading="lazy" />}
         </motion.label>)}
       </div>
-      <div className="challenge-progress" role="progressbar" aria-label="Your little sunshine progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={count} aria-valuetext={`${count} of 3 little things completed`}><motion.span initial={false} animate={{ scaleX: count / 3 }} transition={{ duration: reduce ? 0 : .55, ease: [.2, .7, .2, 1] }} /></div>
+      <div className="challenge-progress" role="progressbar" aria-label="Your little sunshine progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={count} aria-valuetext={`${count} of 3 little things completed`}><motion.span initial={false} animate={{ width: `${count / 3 * 100}%` }} transition={{ duration: reduce ? 0 : .55, ease: [.2, .7, .2, 1] }} /></div>
       {count === 3 ? <button className="challenge-progress-count challenge-reward-link" type="button" onClick={onCelebrate}>3 of 3 · See your mood</button> : <p className="challenge-progress-count" aria-live="polite">{count} of 3</p>}
       <div className="challenge-final-leaf" aria-hidden="true"><div><img src={lemonLeaf} alt="" loading="lazy" /></div></div>
     </div>
