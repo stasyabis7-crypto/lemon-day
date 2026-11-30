@@ -65,7 +65,7 @@
   .mobile-hero[data-live="true"] .mobile-hero-drift-face { animation: hero-drift-face 9.4s ease-in-out infinite; }
   .mobile-hero[data-live="true"] .mobile-hero-drift-top { animation: hero-drift-top 7.8s ease-in-out infinite; }
   .mobile-hero[data-visible="false"] .mobile-hero-drift { animation-play-state: paused; }
-  .mobile-hero-glyph[data-glitch="true"] { animation: hero-glyph-jolt 90ms steps(1, end) both; }
+  .mobile-hero[data-live="true"][data-visible="true"] .mobile-hero-glyph { animation: hero-glyph-fade var(--glyph-period) ease-in-out var(--glyph-delay) infinite; }
 }
 @keyframes hero-drift-date {
   0%, 100% { transform: translate(0, 0) rotate(0); }
@@ -79,9 +79,7 @@
   0%, 100% { transform: translateY(0) rotate(0); }
   50% { transform: translateY(calc(var(--hero-drift) * .7)) rotate(-.8deg); }
 }
-@keyframes hero-glyph-jolt {
-  0%, 100% { opacity: 1; transform: translate(0, 0); }
-  12%, 48% { opacity: 0; transform: translate(3%, -2%); }
-  49% { opacity: 1; transform: translate(-3%, 1%); }
-  75% { opacity: 1; transform: translate(1%, -1%); }
+@keyframes hero-glyph-fade {
+  0%, 14%, 30%, 100% { opacity: 1; }
+  22% { opacity: 0; }
 }

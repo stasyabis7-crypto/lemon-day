@@ -16,6 +16,7 @@
   .mobile-recipes-title img { width: 100%; height: auto; }
   .mobile-recipe-photo, .mobile-recipe-button { position: absolute; }
   .mobile-recipe-photo { pointer-events: none; }
+  .mobile-recipe-roll { position: absolute; inset: 0; }
   .mobile-recipe-button { z-index: 3; left: 8.2051282%; width: 83.5897436%; height: 24.6153846cqw; padding: 0 3%; border: 0; border-radius: 999px; background: #faed7c; color: #27362c; font-size: 5.1282051cqw; font-weight: 700; line-height: 1.3; }
   .mobile-recipe-button:active { background: #fff5a5; }
   .mobile-recipe-tea .mobile-recipe-photo { left: 9.2307692%; top: 8.6004274%; width: 115.1282051%; aspect-ratio: 449 / 479; }
@@ -24,16 +25,21 @@
   .mobile-recipe-pasta .mobile-recipe-button { top: 64.0491453%; }
   .mobile-recipe-cups .mobile-recipe-photo { left: 2.3076923%; top: 72.0619658%; width: 121.7948718%; aspect-ratio: 1; }
   .mobile-recipe-cups .mobile-recipe-button { top: 94.8717949%; }
-  .mobile-challenge-shell { position: relative; width: 100%; padding-bottom: 14vw; background: #fff; container-type: inline-size; }
-  .mobile-challenge { position: relative; isolation: isolate; width: 100%; aspect-ratio: 390 / 687; border-radius: 20.5128205cqw; background: #314cd9; }
-  .mobile-challenge-title { position: absolute; z-index: 1; left: 4.6153846%; top: 8.2969432%; width: 90.5128205%; margin: 0; }
+  .mobile-challenge-shell { position: relative; width: 100%; padding-bottom: 0; background: #fff; container-type: inline-size; }
+  .mobile-challenge { position: relative; isolation: isolate; width: 100%; aspect-ratio: 390 / 738; border-radius: 20.5128205cqw 20.5128205cqw 0 0; background: #314cd9; }
+  .mobile-challenge-title { position: absolute; z-index: 1; left: 4.6153846%; top: 7.7235772%; width: 90.5128205%; margin: 0; }
   .mobile-challenge-title img { width: 100%; height: auto; }
-  .mobile-challenge-caption { position: absolute; z-index: 1; left: 0; top: 37.5545852%; width: 100%; margin: 0; color: #fff; font-size: 5.1282051cqw; line-height: 1.3; text-align: center; }
-  .mobile-challenge-choices { position: absolute; z-index: 2; left: 8.2051282%; top: 51.0917031%; width: 83.5897436%; display: grid; gap: 4.1025641cqw; }
-  .mobile-challenge-choice { position: relative; display: flex; align-items: center; gap: 7.6687117%; height: 19.4871795cqw; padding: 0 3.6809816%; border-radius: 999px; background: #fff; overflow: hidden; cursor: pointer; }
+  .mobile-challenge-caption { position: absolute; z-index: 1; left: 0; top: 34.9593496%; width: 100%; margin: 0; color: #fff; font-size: 5.1282051cqw; line-height: 1.3; text-align: center; }
+  .mobile-challenge-choices { position: absolute; z-index: 2; left: 8.2051282%; top: 47.5609756%; width: 83.5897436%; display: grid; gap: 4.1025641cqw; }
+  .mobile-challenge-choice { position: relative; display: flex; align-items: center; gap: 8.2781457%; height: 19.4871795cqw; padding: 0 3.6809816%; border-radius: 999px; background: #fff; overflow: hidden; cursor: pointer; }
   .mobile-challenge-choice > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
   .challenge-checkbox { display: block; flex: 0 0 17.2185430%; aspect-ratio: 1; border-radius: 50%; background: #ffe1fe; pointer-events: none; }
   .challenge-checkbox img { width: 100%; height: 100%; }
+  .mobile-challenge-choice[data-checked=true] .challenge-checkbox img { animation: challenge-tick .3s ease-out; }
+  .challenge-progress { position: absolute; z-index: 4; left: 37.1794872%; top: 88.3468835%; width: 25.6410256%; height: 4.1025641cqw; overflow: hidden; border-radius: 999px; background: #fff; }
+  .challenge-progress span { display: block; width: 100%; height: 100%; background: #ff42d0; border-radius: inherit; transform-origin: left center; }
+  .challenge-progress-count { position: absolute; z-index: 4; left: 5%; top: 92.1409214%; width: 90%; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; text-align: center; font-size: 5.1282051cqw; line-height: 1.3; }
+  .challenge-reward-link { min-height: 44px; top: 90.9214092%; font-size: max(16px, 4.3589744cqw); text-decoration: underline; text-underline-offset: 4px; }
   .mobile-challenge-choice:focus-within { outline: 3px solid #faed7c; outline-offset: 4px; }
   .challenge-choice-text { font-size: 5.1282051cqw; line-height: 1.3; white-space: pre-line; pointer-events: none; }
   .challenge-sticker { position: absolute; height: auto; pointer-events: none; }
@@ -44,38 +50,12 @@
   .challenge-citrus, .challenge-final-leaf { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .challenge-citrus img, .challenge-final-leaf img { width: 100%; height: 100%; object-fit: cover; max-width: none; }
   .challenge-citrus > div, .challenge-final-leaf > div { flex: none; }
-  .challenge-citrus-one { left: -81.7948718%; top: -13.9737991%; width: 125.0674359%; aspect-ratio: 487.763 / 380.381; }
+  .challenge-citrus-one { left: -81.7948718%; top: -13.0081301%; width: 125.0674359%; aspect-ratio: 487.763 / 380.381; }
   .challenge-citrus-one > div { width: 95.1283718%; height: 91.4874823%; transform: matrix(.9974251986, .0717152283, -.0717152283, .9974251986, 0, 0); }
-  .challenge-citrus-two { left: -61.2820513%; top: -28.2387191%; width: 88.2715385%; aspect-ratio: 344.259 / 399.743; }
+  .challenge-citrus-two { left: -61.2820513%; top: -26.2872629%; width: 88.2715385%; aspect-ratio: 344.259 / 399.743; }
   .challenge-citrus-two > div { width: 98.5069381%; height: 63.6256295%; transform: matrix(.2996109724, .9540615082, -.9540615082, .2996109724, 0, 0); }
-  .challenge-final-leaf { z-index: 3; left: 65.8974359%; top: 69.1411936%; width: 120.6487179%; aspect-ratio: 470.53 / 507.986; }
+  .challenge-final-leaf { z-index: 3; left: 65.8974359%; top: 64.3631436%; width: 120.6487179%; aspect-ratio: 470.53 / 507.986; }
   .challenge-final-leaf > div { width: 86.9929654%; height: 60.4339490%; transform: matrix(-.5000000596, -.8660253882, .8660253882, -.5000000596, 0, 0); }
-  .mobile-postcards { position: relative; z-index: 2; padding: 31.2820513vw 0 28vw; background: #fff; container-type: inline-size; }
-  .mobile-postcards > .container { width: 83.5897436%; }
-  .mobile-postcards .section-heading { width: 108.2822086%; margin-left: -4.1411043%; }
-  .mobile-postcards .section-heading h2 { margin: 0 0 6.1538462cqw; }
-  .mobile-postcards .section-heading img { width: 100%; height: auto; }
-  .mobile-postcards .postcard-grid { display: flex; flex-direction: column; gap: 8.2051282cqw; }
-  .mobile-postcards .postcard-controls { width: 100%; gap: 8.2051282cqw; }
-  .mobile-postcards legend { display: block; width: 100%; text-align: center; font-size: 5.1282051cqw; font-weight: 400; margin-bottom: 4.6153846cqw; }
-  .mobile-postcards .template-grid { width: 92.6380368%; margin-inline: auto; gap: 5.2980132%; }
-  .mobile-postcards .template { height: auto; aspect-ratio: 1; border-radius: 50%; padding: 8%; background: #f5f5f8; }
-  .mobile-postcards .template.active { border-color: #ff42d0; }
-  .mobile-postcards .template-preview { border-radius: 50%; }
-  .mobile-postcards .template-0 { background: #faed7c; }
-  .mobile-postcards .template-1 { background: #314cd9; }
-  .mobile-postcards .template-2 { background: #ffe1fe; }
-  .mobile-postcards .message-options { gap: 4.1025641cqw; }
-  .mobile-postcards .message-options label { min-height: 19.4871795cqw; padding: 3.6809816%; gap: 7.6687117%; border: 0; border-radius: 999px; background: #f5f5f8; font-size: 5.1282051cqw; line-height: 1.3; }
-  .mobile-postcards .message-options input { appearance: none; flex: 0 0 17.2185430%; width: 17.2185430%; aspect-ratio: 1; margin: 0; border-radius: 50%; background: #fff; }
-  .mobile-postcards .message-options input:checked { background: #ff42d0 url('./assets/recipes/checked.svg') center / 100% no-repeat; }
-  .mobile-postcards .postcard-controls > label { font-size: 16px; font-weight: 400; }
-  .mobile-postcards .postcard-controls textarea { background: #f5f5f8; border-color: transparent; border-radius: 20px; padding: 16px; }
-  .mobile-postcards .postcard-preview { max-width: none; }
-  .mobile-postcards .postcard-preview canvas { border-radius: 24px; box-shadow: none; }
-  .mobile-postcards .postcard-actions { margin-top: 6.1538462cqw; gap: 12px; }
-  .mobile-postcards .postcard-actions .button { width: 100%; font-family: 'Onest', sans-serif; font-size: 16px; min-height: 56px; }
-  .mobile-postcards .postcard-actions .yellow { background: #faed7c; }
-  .mobile-postcards .postcard-actions .green { background: #314cd9; }
   .toast { background: #27362c; font-family: 'Onest', sans-serif; }
 }
+@keyframes challenge-tick { 50% { transform: scale(1.15) rotate(-8deg); } }

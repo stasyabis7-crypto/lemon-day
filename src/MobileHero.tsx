@@ -1,24 +1,24 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import lemonDate from './assets/figma-hero/lemon-date-holographic.webp'
 import lemonFace from './assets/figma-hero/lemon-face-holographic.webp'
 import lemonLeaf from './assets/figma-hero/lemon-date.webp'
 import lemonTop from './assets/figma-hero/lemon-top.webp'
 import straw from './assets/figma-hero/straw.svg'
-import { getHeroMotion, getStrawDropMotion, textReveal, HEADER_GLITCH_SEQUENCE, HEADER_GLITCH_INTERVAL_MS, HEADER_GLITCH_DURATION_MS } from './heroMotion'
+import { getHeroMotion, getStrawDropMotion, textReveal, HERO_ENTRANCE_MS, HERO_FLICKER, HERO_FLICKER_LOW_POINT } from './heroMotion'
 import { HERO_LETTERS } from './heroLetters'
 import './MobileHero.css'
 
 export default function MobileHero() {
   const heroRef = useRef<HTMLElement>(null)
-  const glitchStep = useRef(0)
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   const [unit, setUnit] = useState(() => Math.min(window.innerWidth / 390, window.innerHeight / 872))
   const [ready, setReady] = useState(false)
   const [buttonReady, setButtonReady] = useState(false)
   const [live, setLive] = useState(false)
   const [inView, setInView] = useState(true)
-  const [glitch, setGlitch] = useState<{ letters: readonly string[]; version: number } | null>(null)
+  const [pageVisible, setPageVisible] = useState(() => document.visibilityState !== 'hidden')
   const [strawReplay, setStrawReplay] = useState(0)
   const [strawDropping, setStrawDropping] = useState(false)
   const reduceMotion = useReducedMotion() === true
@@ -27,7 +27,7 @@ export default function MobileHero() {
     const query = window.matchMedia('(max-width: 767px)')
     const change = () => {
       setIsMobile(query.matches)
-      if (!query.matches) { setReady(false); setLive(false); setButtonReady(false); setGlitch(null); setStrawDropping(false) }
+      if (!query.matches) { setReady(false); setLive(false); setButtonReady(false); setStrawDropping(false) }
     }
     query.addEventListener('change', change)
     return () => query.removeEventListener('change', change)
@@ -68,34 +68,35 @@ export default function MobileHero() {
   useEffect(() => {
     if (!ready) return
     if (reduceMotion) { setButtonReady(true); setLive(true); return }
-    const buttonTimer = window.setTimeout(() => setButtonReady(true), 2700)
-    const liveTimer = window.setTimeout(() => setLive(true), 4500)
+    const buttonTimer = window.setTimeout(() => setButtonReady(true), 1350)
+    const liveTimer = window.setTimeout(() => setLive(true), HERO_ENTRANCE_MS)
     return () => { window.clearTimeout(buttonTimer); window.clearTimeout(liveTimer) }
   }, [ready, reduceMotion])
 
   useEffect(() => {
-    if (!live || reduceMotion || !inView) { setGlitch(null); return }
-    let pulseTimer = 0
-    let resetTimer = 0
-    const pulse = () => {
-      if (document.visibilityState === 'visible') {
-        const step = glitchStep.current++
-        const letters = HEADER_GLITCH_SEQUENCE[step % HEADER_GLITCH_SEQUENCE.length]
-        setGlitch({ letters, version: step + 1 })
-        if (letters.includes('DAY-2')) { setStrawReplay(value => value + 1); setStrawDropping(true) }
-        resetTimer = window.setTimeout(() => setGlitch(null), HEADER_GLITCH_DURATION_MS + 20)
-      }
-      pulseTimer = window.setTimeout(pulse, HEADER_GLITCH_INTERVAL_MS)
+    const update = () => setPageVisible(document.visibilityState !== 'hidden')
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [])
+
+  useEffect(() => {
+    if (!live || reduceMotion || !inView || !pageVisible) return
+    const y = HERO_FLICKER['DAY-2']
+    let timer = 0
+    const replay = () => {
+      setStrawReplay(value => value + 1)
+      setStrawDropping(true)
+      timer = window.setTimeout(replay, y.periodMs)
     }
-    pulseTimer = window.setTimeout(pulse, 450)
-    return () => { window.clearTimeout(pulseTimer); window.clearTimeout(resetTimer) }
-  }, [live, reduceMotion, inView])
+    timer = window.setTimeout(replay, y.delayMs + y.periodMs * HERO_FLICKER_LOW_POINT)
+    return () => window.clearTimeout(timer)
+  }, [live, reduceMotion, inView, pageVisible])
 
   const animated = (id: Parameters<typeof getHeroMotion>[0]) => getHeroMotion(id, ready, reduceMotion, unit, live)
   if (!isMobile) return null
 
   return (
-    <section ref={heroRef} className="mobile-hero" aria-labelledby="mobile-hero-title" data-live={live && !reduceMotion} data-visible={inView}>
+    <section ref={heroRef} className="mobile-hero" aria-labelledby="mobile-hero-title" data-live={live && !reduceMotion} data-visible={inView && pageVisible}>
       <svg className="mobile-hero-backdrop" viewBox="0 0 390 872" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0H390V634A105 105 0 0 1 285 739H133C61.1364 739 2.28239 796.1106 .122054 867.942L0 872V0Z" fill="#314cd9" />
       </svg>
@@ -111,10 +112,10 @@ export default function MobileHero() {
             <span className={`mobile-hero-word mobile-hero-word-${word.toLowerCase()}`} data-node-id={word === 'LEMON' ? '0:10' : '0:7'} aria-hidden="true" key={word}>
               {HERO_LETTERS[word].map((letter, index) => {
                 const id = `${word}-${index}`
-                const flashing = glitch?.letters.includes(id)
+                const flicker = HERO_FLICKER[id]
                 return (
                   <motion.span className="mobile-hero-letter" key={id} style={{ left: `${letter.left}%`, top: `${letter.top}%`, width: `${letter.width}%`, height: `${letter.height}%` }} {...textReveal(word, index, ready, reduceMotion, unit)}>
-                    <span className="mobile-hero-glyph" key={flashing ? (glitch?.version ?? 0) : 0} data-glitch={flashing}>
+                    <span className="mobile-hero-glyph" style={{ '--glyph-period': `${flicker.periodMs}ms`, '--glyph-delay': `${flicker.delayMs}ms` } as CSSProperties}>
                       <img src={letter.src} alt="" />
                     </span>
                   </motion.span>

@@ -4,7 +4,9 @@ import MobileHero from './MobileHero'
 import { MobileRecipes, MobileChallenge } from './MobileBlocks'
 import RecipeSheet from './RecipeSheet'
 import type { Recipe } from './recipes'
-import postcardHeading from './assets/recipes/postcard-heading.svg?inline'
+import { PostcardSection, PostcardPreviewSheet } from './Postcards'
+import { readPostcardDraft, renderLemonReward } from './postcardImage'
+import ChallengeSuccess from './ChallengeSuccess'
 
 function App() {
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
@@ -26,28 +28,72 @@ function MobilePage() {
       return Array.isArray(saved) && saved.length === 3 ? saved.map(Boolean) : [false, false, false]
     } catch { return [false, false, false] }
   })
+  const [draft, setDraft] = useState(readPostcardDraft)
+  const [preview, setPreview] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [completionPending, setCompletionPending] = useState(false)
+  const [lemonFile, setLemonFile] = useState<File | null>(null)
   const [toast, setToast] = useState('')
+  const count = challenge.filter(Boolean).length
+  const previousCount = useRef(count)
+
   useEffect(() => {
     try { localStorage.setItem('lemon-challenge', JSON.stringify(challenge)) } catch { /* Private browsing can disable storage. */ }
-  }, [challenge])
+    if (count === 3 && previousCount.current < 3) setCompletionPending(true)
+    if (count < 3) setCompletionPending(false)
+    previousCount.current = count
+  }, [challenge, count])
+  useEffect(() => {
+    try { sessionStorage.setItem('lemon-postcard', JSON.stringify(draft)) } catch { /* The editor still works without storage. */ }
+  }, [draft])
+  useEffect(() => {
+    let cancelled = false
+    renderLemonReward().then(file => { if (!cancelled) setLemonFile(file) }).catch(() => { /* Retry when the reward is opened. */ })
+    return () => { cancelled = true }
+  }, [])
+  useEffect(() => {
+    if (!success || lemonFile) return
+    let cancelled = false
+    renderLemonReward().then(file => { if (!cancelled) setLemonFile(file) }).catch(() => { if (!cancelled) setToast('Could not prepare your lemon. Please close and reopen the celebration.') })
+    return () => { cancelled = true }
+  }, [success, lemonFile])
+  useEffect(() => {
+    if (!completionPending || count !== 3 || recipe || preview) return
+    const timer = window.setTimeout(() => { setSuccess(true); setCompletionPending(false) }, 850)
+    return () => window.clearTimeout(timer)
+  }, [completionPending, count, recipe, preview])
+  useEffect(() => {
+    if (window.location.hash !== '#postcards') return
+    const frame = window.requestAnimationFrame(() => document.getElementById('postcards')?.scrollIntoView({ behavior: 'instant' }))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
   useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(''), 3500)
     return () => window.clearTimeout(timer)
   }, [toast])
   const closeRecipe = useCallback(() => setRecipe(null), [])
+  const closeSuccess = useCallback(() => setSuccess(false), [])
   const markRecipeMade = useCallback(() => {
     setChallenge(values => values.map((value, index) => index === 0 ? true : value))
     setToast('Something lemony: done!')
   }, [])
+  const markKindness = useCallback(() => {
+    setChallenge(values => values.map((value, index) => index === 2 ? true : value))
+  }, [])
+  const openPreview = () => setPreview(true)
+  const closePreview = useCallback(() => setPreview(false), [])
+
   return <>
     <main id="top" className="mobile-site">
       <MobileHero />
       <MobileRecipes onOpen={setRecipe} />
-      <PostcardSection />
-      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} />
+      <PostcardSection draft={draft} onChange={setDraft} onPreview={openPreview} />
+      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={() => setSuccess(true)} />
     </main>
+    {preview && <PostcardPreviewSheet draft={draft} onBack={closePreview} onShared={markKindness} />}
     {recipe && <RecipeSheet recipe={recipe} onClose={closeRecipe} onMade={markRecipeMade} />}
+    {success && <ChallengeSuccess file={lemonFile} onClose={closeSuccess} onShared={markKindness} />}
     {toast && <div className="toast" role="status">{toast}</div>}
   </>
 }
@@ -62,67 +108,5 @@ function LemonMark({ size = 44 }: { size?: number }) {
   )
 }
 
-function PostcardSection() {
-  const [template, setTemplate] = useState(0)
-  const [message, setMessage] = useState('A little sunshine, just for you 🌞')
-  const [personal, setPersonal] = useState('')
-  const [copied, setCopied] = useState(false)
-  const canShare = typeof (navigator as unknown as { share?: unknown }).share === 'function'
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const messages = ['A little sunshine, just for you 🌞', 'You bring colour to my grey days 🌈', 'Wish you were here. The kettle’s on.']
-  useEffect(() => { drawPostcard(canvasRef.current, template, message, personal) }, [template, message, personal])
-
-  const download = () => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const link = document.createElement('a')
-    link.download = 'lemon-day-postcard.png'
-    link.href = canvas.toDataURL('image/png')
-    link.click()
-  }
-  const copy = async () => { await navigator.clipboard.writeText(personal ? `${message}\n${personal}` : message); setCopied(true); setTimeout(() => setCopied(false), 1800) }
-  const share = async () => {
-    const canvas = canvasRef.current
-    if (!canvas || !navigator.share) return
-    canvas.toBlob(async blob => { if (blob) await navigator.share({ files: [new File([blob], 'lemon-day-postcard.png', { type: 'image/png' })], title: 'Lemon Day postcard' }) })
-  }
-  return <section className="postcards section mobile-postcards" id="postcards"><div className="container"><div className="section-heading"><h2><img src={postcardHeading} width="353" height="126" alt="Send a little sunshine" /></h2></div><div className="postcard-grid">
-    <div className="postcard-controls"><fieldset><legend>Design</legend><div className="template-grid">{[0,1,2].map(index => <button type="button" key={index} className={template === index ? 'template active' : 'template'} onClick={() => setTemplate(index)} aria-label={`Template ${index + 1}`}><span className={`template-preview template-${index}`}><LemonMark size={32} /></span></button>)}</div></fieldset>
-      <fieldset><legend>Message</legend><div className="message-options">{messages.map(text => <label key={text}><input type="radio" name="message" value={text} checked={message === text} onChange={() => setMessage(text)} /><span>{text}</span></label>)}</div></fieldset>
-      <label>Your note <small>{personal.length}/80</small><textarea maxLength={80} value={personal} onChange={(e) => setPersonal(e.target.value)} placeholder="Add a personal note…" /></label></div>
-    <div className="postcard-preview"><canvas ref={canvasRef} width={1080} height={1350} aria-label="Postcard preview" /></div>
-  </div><div className="postcard-actions"><button className="button yellow" type="button" onClick={download}>Download PNG</button><button className="button outline" type="button" onClick={copy}>{copied ? 'Copied!' : 'Copy message'}</button>{canShare && <button className="button green" type="button" onClick={share}>Share postcard</button>}</div></div></section>
-}
-
-function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
-  const words = text.split(' ')
-  const lines: string[] = []
-  let line = ''
-  for (const word of words) {
-    const test = line ? `${line} ${word}` : word
-    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word } else line = test
-  }
-  if (line) lines.push(line)
-  return lines
-}
-
-function drawPostcard(canvas: HTMLCanvasElement | null, template: number, message: string, personal: string) {
-  if (!canvas) return
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-  ctx.clearRect(0, 0, 1080, 1350)
-  ctx.fillStyle = template === 0 ? '#FAED7C' : template === 1 ? '#314CD9' : '#FFE1FE'
-  ctx.fillRect(0, 0, 1080, 1350)
-  ctx.fillStyle = template === 1 ? '#FFFDF5' : '#23291F'
-  ctx.beginPath(); ctx.arc(template === 1 ? 780 : 540, 395, template === 2 ? 220 : 260, 0, Math.PI * 2); ctx.fillStyle = template === 1 ? '#F6D649' : template === 2 ? '#435B35' : '#FFFDF5'; ctx.fill()
-  ctx.strokeStyle = template === 1 ? '#435B35' : '#F6D649'; ctx.lineWidth = 18
-  for (let i = 0; i < 8; i++) { ctx.beginPath(); const angle = i * Math.PI / 4; ctx.moveTo((template === 1 ? 780 : 540) + Math.cos(angle)*300, 395 + Math.sin(angle)*300); ctx.lineTo((template === 1 ? 780 : 540) + Math.cos(angle)*345, 395 + Math.sin(angle)*345); ctx.stroke() }
-  ctx.fillStyle = template === 1 ? '#FFFDF5' : '#23291F'
-  ctx.textAlign = 'center'; ctx.font = '700 58px system-ui, sans-serif'
-  const lines = wrapText(ctx, message, 820)
-  lines.forEach((line, i) => ctx.fillText(line, 540, 820 + i * 76))
-  if (personal) { ctx.font = 'italic 38px system-ui, sans-serif'; ctx.globalAlpha = .82; wrapText(ctx, personal, 820).slice(0, 3).forEach((line, i) => ctx.fillText(line, 540, 1050 + i * 48)); ctx.globalAlpha = 1 }
-  ctx.font = '600 28px system-ui, sans-serif'; ctx.fillStyle = template === 1 ? '#FFFDF5' : '#435B35'; ctx.fillText('Lemon Day · November 30', 540, 1270)
-}
 
 export default App
