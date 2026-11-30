@@ -16,18 +16,18 @@ type Story = {
 }
 
 const recipes = [
-  { id: 'tea', title: 'Lemon & Ginger Tea', time: '10 min', description: 'A warm, bright cup for slow afternoons.', ingredients: ['2 cups water', '1 inch fresh ginger, sliced', '1 lemon, sliced', 'Honey to taste'], steps: ['Bring water and ginger to a gentle boil.', 'Add lemon and simmer for 3 minutes.', 'Pour, sweeten to taste, and enjoy warm.'], emoji: '🍋', color: '#F6D649' },
-  { id: 'pasta', title: 'Lemon Butter Pasta', time: '20 min', description: 'Silky lemon pasta with a little black pepper.', ingredients: ['200 g pasta', '2 lemons', '40 g butter', 'Parmesan and pepper'], steps: ['Cook pasta until al dente.', 'Melt butter and add lemon zest and juice.', 'Toss with pasta and pasta water.', 'Finish with parmesan and pepper.'], emoji: '🍝', color: '#BFD0A3' },
-  { id: 'cups', title: 'No-Bake Lemon Yogurt Cups', time: '15 min', description: 'Creamy, tangy cups made for sharing.', ingredients: ['400 g Greek yogurt', '1 lemon', '2 tbsp honey', 'Crushed biscuits'], steps: ['Mix yogurt, honey, and lemon zest.', 'Layer biscuits and yogurt into cups.', 'Top with lemon zest and chill.'], emoji: '🥣', color: '#EAB6A1' },
+  { id: 'tea', title: 'Lemon & Ginger Tea', time: '10 min', description: 'A cosy citrus cup.', ingredients: ['2 cups water', '1 inch fresh ginger, sliced', '1 lemon, sliced', 'Honey to taste'], steps: ['Bring water and ginger to a gentle boil.', 'Add lemon and simmer for 3 minutes.', 'Pour, sweeten to taste, and enjoy warm.'], emoji: '🍋', color: '#F6D649' },
+  { id: 'pasta', title: 'Lemon Butter Pasta', time: '20 min', description: 'Bright, buttery, and peppery.', ingredients: ['200 g pasta', '2 lemons', '40 g butter', 'Parmesan and pepper'], steps: ['Cook pasta until al dente.', 'Melt butter and add lemon zest and juice.', 'Toss with pasta and pasta water.', 'Finish with parmesan and pepper.'], emoji: '🍝', color: '#BFD0A3' },
+  { id: 'cups', title: 'No-Bake Lemon Yogurt Cups', time: '15 min', description: 'Cool, creamy lemon cups.', ingredients: ['400 g Greek yogurt', '1 lemon', '2 tbsp honey', 'Crushed biscuits'], steps: ['Mix yogurt, honey, and lemon zest.', 'Layer biscuits and yogurt into cups.', 'Top with lemon zest and chill.'], emoji: '🥣', color: '#EAB6A1' },
 ]
 
 const demoStories: Story[] = [
-  { id: 'demo-1', authorName: 'Maya', caption: 'Tea by the window and nowhere else to rush.', category: 'Food & drinks', createdAt: '2026-11-30', status: 'demo', imagePath: '' },
-  { id: 'demo-2', authorName: 'Sunshine friend', caption: 'Found a tiny patch of yellow on the walk home.', category: 'Yellow moments', createdAt: '2026-11-29', status: 'demo', imagePath: '' },
-  { id: 'demo-3', authorName: 'Noah', caption: 'Left a lemon cake with my neighbour.', category: 'Kind gestures', createdAt: '2026-11-28', status: 'demo', imagePath: '' },
-  { id: 'demo-4', authorName: 'Ana', caption: 'Sunday lemons, polished into a bright little still life.', category: 'Yellow moments', createdAt: '2026-11-27', status: 'demo', imagePath: '' },
-  { id: 'demo-5', authorName: 'Sunshine friend', caption: 'The easiest lemon pasta for a grey evening.', category: 'Food & drinks', recipeId: 'pasta', createdAt: '2026-11-26', status: 'demo', imagePath: '' },
-  { id: 'demo-6', authorName: 'Jules', caption: 'Three kind notes, slipped into three bags.', category: 'Kind gestures', createdAt: '2026-11-25', status: 'demo', imagePath: '' },
+  { id: 'demo-1', authorName: 'Maya', caption: 'Ginger tea by the window.', category: 'Food & drinks', createdAt: '2026-11-30', status: 'demo', imagePath: '' },
+  { id: 'demo-2', authorName: 'Sunshine friend', caption: 'A sunny yellow on my walk.', category: 'Yellow moments', createdAt: '2026-11-29', status: 'demo', imagePath: '' },
+  { id: 'demo-3', authorName: 'Noah', caption: 'Shared lemon cake with a neighbour.', category: 'Kind gestures', createdAt: '2026-11-28', status: 'demo', imagePath: '' },
+  { id: 'demo-4', authorName: 'Ana', caption: 'Fresh lemons on a Sunday.', category: 'Yellow moments', createdAt: '2026-11-27', status: 'demo', imagePath: '' },
+  { id: 'demo-5', authorName: 'Sunshine friend', caption: 'Easy lemon pasta tonight.', category: 'Food & drinks', recipeId: 'pasta', createdAt: '2026-11-26', status: 'demo', imagePath: '' },
+  { id: 'demo-6', authorName: 'Jules', caption: 'Kind notes for the neighbours.', category: 'Kind gestures', createdAt: '2026-11-25', status: 'demo', imagePath: '' },
 ]
 
 const categories: Array<'All' | Category> = ['All', 'Food & drinks', 'Yellow moments', 'Kind gestures']
@@ -164,10 +164,10 @@ function App() {
             <div className="hero-copy">
               <span className="date-pill">November 30</span>
               <h1>A little sunshine for a grey day.</h1>
-              <p>Celebrate the last day of November with something lemony, a little colour, and a kind gesture.</p>
+              <p>Lemon recipes, little acts of kindness, brighter November days.</p>
               <div className="button-row">
-                <a className="button yellow" href="#choose">Find your little sunshine</a>
-                <a className="button outline" href="#recipes">Explore recipes</a>
+                <a className="button yellow" href="#choose">Pick your moment</a>
+                <a className="button outline" href="#recipes">Browse recipes</a>
               </div>
             </div>
             <div className="hero-art" aria-label="A lemon sun">
@@ -181,7 +181,7 @@ function App() {
         <section className="why section">
           <div className="container">
             <div className="section-heading"><span className="eyebrow">Why Lemon Day?</span><h2>Small things. Brighter days.</h2></div>
-            <p className="why-copy">November can feel cold and grey. Lemon Day is a chance to add a little colour, warmth and flavour to an ordinary day. Make something lemony, spend time with someone you like, or send a kind message.</p>
+            <p className="why-copy">A little warmth, colour, and kindness for November 30.</p>
             <div className="accent-grid">
               <div><span>☀</span><strong>A little warmth</strong></div><div><span>◉</span><strong>A little colour</strong></div><div><span>♡</span><strong>A little kindness</strong></div>
             </div>
@@ -190,7 +190,7 @@ function App() {
 
         <section className="choose section" id="choose">
           <div className="container">
-            <div className="section-heading centered"><span className="eyebrow">Your little moment</span><h2>What does your day need?</h2></div>
+            <div className="section-heading centered"><span className="eyebrow">Choose one</span><h2>What does your day need?</h2></div>
             <div className="choice-grid">
               {[['warm','Something warm','A cosy cup'],['tasty','Something tasty','A bright recipe'],['share','Someone to share it with','A kind card']].map(([id,title,sub]) =>
                 <button key={id} type="button" className={choice === id ? 'choice-card selected' : 'choice-card'} onClick={() => setChoice(id)}>
@@ -198,16 +198,16 @@ function App() {
                 </button>)}
             </div>
             {choice && <div className="recommendation" role="status">
-              {choice === 'warm' ? <>A warm cup of <strong>ginger tea</strong> might be just right. <button type="button" onClick={() => setRecipe(recipes[0])}>See tea recipe</button></> :
-               choice === 'tasty' ? <>Try a bright, simple <strong>lemony recipe</strong>. <a href="#recipes">Explore recipes</a></> :
-               <>Share a little colour with someone. <a href="#postcards">Make a postcard</a></>}
+              {choice === 'warm' ? <>Make <strong>ginger tea</strong>. <button type="button" onClick={() => setRecipe(recipes[0])}>See recipe</button></> :
+               choice === 'tasty' ? <>Find a <strong>lemon recipe</strong>. <a href="#recipes">Browse recipes</a></> :
+               <>Send a little note. <a href="#postcards">Make a postcard</a></>}
             </div>}
           </div>
         </section>
 
         <section className="recipes section" id="recipes">
           <div className="container">
-            <div className="section-heading"><span className="eyebrow">Recipes</span><h2>A little lemon, a lot of flavour.</h2></div>
+            <div className="section-heading"><span className="eyebrow">Recipes</span><h2>Simple lemon favourites.</h2></div>
             <div className="recipe-grid">
               {recipes.map(item => <article className="recipe-card" key={item.id}>
                 <div className="recipe-image" style={{ background: item.color }}><span>{item.emoji}</span></div>
@@ -219,9 +219,9 @@ function App() {
 
         <section className="challenge section">
           <div className="container challenge-inner">
-            <div><span className="eyebrow">The Little Sunshine Challenge</span><h2>Add a little light.</h2><p>Pick one, two, or all three. Celebrate your way.</p></div>
+            <div><span className="eyebrow">Little Sunshine Challenge</span><h2>Add a little light.</h2><p>Pick any number of small acts.</p></div>
             <div className="challenge-panel">
-              <div className="progress-top"><strong>{challenge.filter(Boolean).length}/3</strong><span>{challenge.every(Boolean) ? 'You’ve added a little sunshine to your day.' : 'Small actions count'}</span></div>
+              <div className="progress-top"><strong>{challenge.filter(Boolean).length}/3</strong><span>{challenge.every(Boolean) ? 'Day brightened!' : 'Your progress'}</span></div>
               {['Make something lemony.', 'Add a touch of yellow.', 'Share a little kindness.'].map((text, i) =>
                 <label className="challenge-item" key={text}><input type="checkbox" checked={challenge[i]} onChange={() => setChallenge(items => items.map((value, index) => index === i ? !value : value))} /><span>{text}</span></label>)}
             </div>
@@ -230,9 +230,9 @@ function App() {
 
         <section className="stories section" id="stories">
           <div className="container">
-            <div className="stories-heading"><div className="section-heading"><span className="eyebrow">Stories</span><h2>Little moments of sunshine.</h2><p>See how others celebrate — and add a little moment of your own.</p></div><button className="button green" type="button" onClick={() => openStory()}>Share your sunshine</button></div>
+            <div className="stories-heading"><div className="section-heading"><span className="eyebrow">Stories</span><h2>Little moments.</h2></div><button className="button green" type="button" onClick={() => openStory()}>Share a moment</button></div>
             <div className="filters" aria-label="Filter stories">{categories.map(category => <button type="button" className={filter === category ? 'active' : ''} key={category} onClick={() => setFilter(category)}>{category}</button>)}</div>
-            {visibleStories.length ? <div className="story-grid">{visibleStories.map(story => <StoryCard key={story.id} story={story} onDelete={deleteStory} />)}</div> : <div className="empty-state"><LemonMark size={70} /><h3>No little moments here yet.</h3><p>Be the first to add one in this category.</p></div>}
+            {visibleStories.length ? <div className="story-grid">{visibleStories.map(story => <StoryCard key={story.id} story={story} onDelete={deleteStory} />)}</div> : <div className="empty-state"><LemonMark size={70} /><h3>No stories yet.</h3><p>Add the first one?</p></div>}
           </div>
         </section>
 
@@ -299,15 +299,15 @@ function StoryModal({ prefilledRecipe, onClose, onSaved }: { prefilledRecipe?: s
     try { await saveLocalStory(story); onSaved(story); onClose() } catch { setError('The story could not be saved on this device.') } finally { setSaving(false) }
   }
 
-  return <Modal title="Share your sunshine" onClose={onClose}><span className="eyebrow">Share your sunshine</span><h2>Add a little moment</h2><p className="modal-note">Prototype: your story is saved on this device only.</p>
+  return <Modal title="Share a moment" onClose={onClose}><span className="eyebrow">Your story</span><h2>Add a moment</h2><p className="modal-note">Saved on this device only.</p>
     <form className="story-form" onSubmit={submit}>
       <label className="upload-box" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
-        {preview ? <><img src={preview} alt="Selected photo preview" /><span>Replace photo</span></> : <><strong>Choose or drop a photo</strong><span>JPG, PNG, or WebP · up to 10 MB</span></>}
+        {preview ? <><img src={preview} alt="Selected photo preview" /><span>Replace photo</span></> : <><strong>Add a photo</strong><span>JPG, PNG, or WebP · max 10 MB</span></>}
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e: ChangeEvent<HTMLInputElement>) => handleFile(e.target.files?.[0])} />
       </label>
       {preview && <button type="button" className="text-button" onClick={() => { setProcessed(null); setPreview('') }}>Remove photo</button>}
       <label>Your name <span>optional</span><input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder="Sunshine friend" /></label>
-      <label>Your little story *<textarea value={caption} maxLength={240} required onChange={(e) => setCaption(e.target.value)} placeholder="What brightened your day?" /><small>{caption.length}/240</small></label>
+      <label>Your story *<textarea value={caption} maxLength={240} required onChange={(e) => setCaption(e.target.value)} placeholder="What made your day?" /><small>{caption.length}/240</small></label>
       <div className="form-row"><label>Category<select value={category} onChange={(e) => setCategory(e.target.value as Category)}>{categories.slice(1).map(item => <option key={item}>{item}</option>)}</select></label><label>Recipe <span>optional</span><select value={selectedRecipe} onChange={(e) => setSelectedRecipe(e.target.value)}><option value="">No recipe</option>{recipes.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label></div>
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="button yellow full" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Add to my preview'}</button>
@@ -340,9 +340,9 @@ function PostcardSection() {
     canvas.toBlob(async blob => { if (blob) await navigator.share({ files: [new File([blob], 'lemon-day-postcard.png', { type: 'image/png' })], title: 'Lemon Day postcard' }) })
   }
   return <section className="postcards section" id="postcards"><div className="container"><div className="section-heading"><span className="eyebrow">Postcards</span><h2>Send a little sunshine.</h2></div><div className="postcard-grid">
-    <div className="postcard-controls"><fieldset><legend>Choose a template</legend><div className="template-grid">{[0,1,2].map(index => <button type="button" key={index} className={template === index ? 'template active' : 'template'} onClick={() => setTemplate(index)} aria-label={`Template ${index + 1}`}><span className={`template-preview template-${index}`}><LemonMark size={32} /></span></button>)}</div></fieldset>
-      <fieldset><legend>Choose a message</legend><div className="message-options">{messages.map(text => <label key={text}><input type="radio" name="message" value={text} checked={message === text} onChange={() => setMessage(text)} /><span>{text}</span></label>)}</div></fieldset>
-      <label>Your little note <small>{personal.length}/80</small><textarea maxLength={80} value={personal} onChange={(e) => setPersonal(e.target.value)} placeholder="A few words of your own…" /></label></div>
+    <div className="postcard-controls"><fieldset><legend>Design</legend><div className="template-grid">{[0,1,2].map(index => <button type="button" key={index} className={template === index ? 'template active' : 'template'} onClick={() => setTemplate(index)} aria-label={`Template ${index + 1}`}><span className={`template-preview template-${index}`}><LemonMark size={32} /></span></button>)}</div></fieldset>
+      <fieldset><legend>Message</legend><div className="message-options">{messages.map(text => <label key={text}><input type="radio" name="message" value={text} checked={message === text} onChange={() => setMessage(text)} /><span>{text}</span></label>)}</div></fieldset>
+      <label>Your note <small>{personal.length}/80</small><textarea maxLength={80} value={personal} onChange={(e) => setPersonal(e.target.value)} placeholder="Add a personal note…" /></label></div>
     <div className="postcard-preview"><canvas ref={canvasRef} width={1080} height={1350} aria-label="Postcard preview" /></div>
   </div><div className="postcard-actions"><button className="button yellow" type="button" onClick={download}>Download PNG</button><button className="button outline" type="button" onClick={copy}>{copied ? 'Copied!' : 'Copy message'}</button>{canShare && <button className="button green" type="button" onClick={share}>Share postcard</button>}</div></div></section>
 }
