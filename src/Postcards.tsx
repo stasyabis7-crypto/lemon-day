@@ -95,8 +95,10 @@ export function PostcardPreviewSheet({ draft, onBack, onShared }: { draft: Postc
   useEffect(() => {
     let cancelled = false
     setFile(null); setError('')
-    renderPostcard(draft, size.width / size.height, size.width).then(image => { if (!cancelled) setFile(image) }).catch(() => { if (!cancelled) setError('Could not prepare your postcard. Please go back and try again.') })
-    return () => { cancelled = true }
+    const timer = window.setTimeout(() => {
+      renderPostcard(draft, size.width / size.height, size.width).then(image => { if (!cancelled) setFile(image) }).catch(() => { if (!cancelled) setError('Could not prepare your postcard. Please go back and try again.') })
+    }, 760)
+    return () => { cancelled = true; window.clearTimeout(timer) }
   }, [draft, size])
   const share = async () => {
     if (!file || busy) return

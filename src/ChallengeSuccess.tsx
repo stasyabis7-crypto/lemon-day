@@ -22,7 +22,7 @@ export default function ChallengeSuccess({ mood, onClose, onShared }: { mood: Le
       renderLemonReward(mood).then(image => { if (!cancelled) setFile(image) }).catch(() => {
         if (!cancelled) setStatus('Could not prepare your mood image. Please close and reopen it to try again')
       })
-    }, 550)
+    }, 760)
     return () => { cancelled = true; window.clearTimeout(timer) }
   }, [mood])
   const share = async () => {

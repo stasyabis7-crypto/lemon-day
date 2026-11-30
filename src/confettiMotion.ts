@@ -1,48 +1,52 @@
 export type ConfettiParticle = {
-  x: number; y: number; vx: number; vy: number; gravity: number
+  x: number; y: number; vx: number; vy: number; gravity: number; airDrag: number; horizontalDrag: number
   size: number; leaf: boolean; sprite: number; delay: number
-  angle: number; spin: number; phase: number; sway: number; wind: number
+  angle: number; spin: number; phase: number; sway: number; wind: number; frequency: number
 }
 
-export const CONFETTI_DURATION = 3.2
+export const CONFETTI_DURATION = 5.3
 
 export function createConfetti(width: number, height: number, seed = 42): ConfettiParticle[] {
   let state = seed >>> 0
   const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296 }
   const unit = Math.max(.8, Math.min(1.2, width / 390))
-  return Array.from({ length: 72 }, (_, index) => {
-    const source = index % 5
-    const leaf = random() < .6
-    const side = source < 2
-    const direction = source === 0 ? 1 : -1
-    const size = (leaf ? 9 + random() * 6 : 15 + random() * 8) * unit
+  return Array.from({ length: 36 }, (_, index) => {
+    const left = index % 2 === 0
+    const leaf = random() < .5
+    const direction = left ? 1 : -1
+    const size = (leaf ? 20 + random() * 10 : 34 + random() * 14) * unit
     return {
-      x: side ? (source === 0 ? -size : width + size) : random() * width,
-      y: side ? height * (.16 + random() * .14) : -size - random() * height * .09,
-      vx: side ? direction * width * (.9 + random() * .6) : (random() - .5) * width * .2,
-      vy: side ? -height * (.18 + random() * .12) : 30 + random() * 60,
-      gravity: height * (side ? .9 : .65),
+      x: left ? -size : width + size,
+      y: height * (.38 + random() * .28),
+      vx: direction * width * (.42 + random() * .38),
+      vy: -height * (.35 + random() * .3),
+      gravity: height * (leaf ? .34 + random() * .18 : .72 + random() * .25),
+      airDrag: leaf ? 1 + random() * .25 : .35 + random() * .25,
+      horizontalDrag: .55 + random() * .45,
       size, leaf, sprite: leaf ? 3 : Math.floor(random() * 3),
-      delay: random() * .24,
-      angle: random() * Math.PI * 2,
-      spin: (random() < .5 ? -1 : 1) * (.5 + random() * .9),
+      delay: random() * .42,
+      angle: (random() - .5) * (leaf ? Math.PI : 1.1),
+      spin: (random() < .5 ? -1 : 1) * (leaf ? .45 + random() * .45 : .22 + random() * .3),
       phase: random() * Math.PI * 2,
-      sway: (leaf ? 4 : 2.5) * unit,
-      wind: (random() - .5) * width * .025,
+      sway: (leaf ? 8 + random() * 6 : 3 + random() * 3) * unit,
+      wind: (random() - .35) * width * .035,
+      frequency: 2 + random() * 2,
     }
   })
 }
 
 export function confettiPose(particle: ConfettiParticle, time: number) {
   const age = time - particle.delay
-  if (age < 0 || age > 3) return null
-  const drag = 2.4
+  if (age < 0 || age > 4.8) return null
+  const drag = particle.horizontalDrag
+  const terminalVelocity = particle.gravity / particle.airDrag
+  const flutter = Math.sin(age * particle.frequency + particle.phase) - Math.sin(particle.phase)
   return {
-    x: particle.x + particle.vx * (1 - Math.exp(-drag * age)) / drag + particle.wind * age + Math.sin(age * 6 + particle.phase) * particle.sway * Math.min(1, age * 4),
-    y: particle.y + particle.vy * age + particle.gravity * age * age / 2,
-    angle: particle.angle + particle.spin * age + Math.sin(age * 7 + particle.phase) * (particle.leaf ? .25 : .12),
-    flip: particle.leaf ? .65 + Math.sin(age * 8 + particle.phase) * .35 : .9 + Math.sin(age * 6 + particle.phase) * .1,
-    opacity: Math.min(1, age / .08, (3 - age) / .2),
+    x: particle.x + particle.vx * (1 - Math.exp(-drag * age)) / drag + particle.wind * age + flutter * particle.sway * (1 - Math.exp(-age * 3)),
+    y: particle.y + terminalVelocity * age + (particle.vy - terminalVelocity) * (1 - Math.exp(-particle.airDrag * age)) / particle.airDrag,
+    angle: particle.angle + particle.spin * age + flutter * (particle.leaf ? .15 : .06),
+    flip: particle.leaf ? .94 + Math.sin(age * particle.frequency + particle.phase) * .06 : 1,
+    opacity: Math.min(1, age / .07),
   }
 }
 

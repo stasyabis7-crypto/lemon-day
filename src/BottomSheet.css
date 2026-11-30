@@ -1,6 +1,6 @@
 :is(.recipe-sheet, .postcard-sheet, .success-dialog)::backdrop { opacity: 0; transition: opacity .3s ease; }
 :is(.recipe-sheet, .postcard-sheet, .success-dialog)[data-sheet-open=true]::backdrop { opacity: 1; }
-:is(.recipe-sheet-panel, .postcard-sheet-panel, .success-card) { transition: transform .48s cubic-bezier(.22, 1, .36, 1); will-change: transform; backface-visibility: hidden; }
+:is(.recipe-sheet-panel, .postcard-sheet-panel, .success-card) { transition: transform .65s cubic-bezier(.4, 0, .6, 1); will-change: transform; backface-visibility: hidden; }
 :is(.recipe-sheet, .postcard-sheet, .success-dialog)[data-closing=true] :is(.recipe-sheet-panel, .postcard-sheet-panel, .success-card) { transition-duration: .3s; transition-timing-function: cubic-bezier(.4, 0, .8, 1); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   :is(.recipe-sheet, .postcard-sheet, .success-dialog)::backdrop,
