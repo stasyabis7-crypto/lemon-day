@@ -10,21 +10,25 @@ export function createConfetti(width: number, height: number, seed = 42): Confet
   let state = seed >>> 0
   const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296 }
   const unit = Math.max(.8, Math.min(1.2, width / 390))
-  return Array.from({ length: 36 }, (_, index) => {
+  return Array.from({ length: 64 }, (_, index) => {
     const left = index % 2 === 0
-    const leaf = random() < .5
+    const row = Math.floor(index / 2) % 8
+    const lane = Math.floor(index / 16)
+    const leaf = (row + lane) % 2 === 0
     const direction = left ? 1 : -1
     const size = (leaf ? 20 + random() * 10 : 34 + random() * 14) * unit
+    const horizontalDrag = 1.35 + random() * .5
+    const depth = (lane + .5 + (random() - .5) * .45) / 4
     return {
       x: left ? -size : width + size,
-      y: height * (.38 + random() * .28),
-      vx: direction * width * (.42 + random() * .38),
-      vy: -height * (.35 + random() * .3),
-      gravity: height * (leaf ? .34 + random() * .18 : .72 + random() * .25),
-      airDrag: leaf ? 1 + random() * .25 : .35 + random() * .25,
-      horizontalDrag: .55 + random() * .45,
+      y: height * (row + .15 + random() * .7) / 8,
+      vx: direction * (width * depth + size) * horizontalDrag,
+      vy: -height * (.1 + random() * .25),
+      gravity: height * (leaf ? .44 + random() * .18 : .72 + random() * .25),
+      airDrag: leaf ? 1 + random() * .15 : .35 + random() * .25,
+      horizontalDrag,
       size, leaf, sprite: leaf ? 3 : Math.floor(random() * 3),
-      delay: random() * .42,
+      delay: lane * .1 + row % 3 * .04 + random() * .07,
       angle: (random() - .5) * (leaf ? Math.PI : 1.1),
       spin: (random() < .5 ? -1 : 1) * (leaf ? .45 + random() * .45 : .22 + random() * .3),
       phase: random() * Math.PI * 2,
