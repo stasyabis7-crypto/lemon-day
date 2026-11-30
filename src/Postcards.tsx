@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useBottomSheet } from './useBottomSheet'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { useBlockReveal } from './blockMotion'
 import { postcardDesigns, postcardMessages, postcardText, renderPostcard } from './postcardImage'
 import type { PostcardDraft } from './postcardImage'
@@ -12,6 +12,7 @@ const messageLabels = ['A little sunshine,\njust for you 🌞', 'You bring colou
 
 export function PostcardSection({ draft, onChange, onPreview }: { draft: PostcardDraft; onChange: (draft: PostcardDraft) => void; onPreview: () => void }) {
   const reveal = useBlockReveal()
+  const reduce = useReducedMotion()
   const personalRef = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const field = personalRef.current
@@ -52,10 +53,10 @@ export function PostcardSection({ draft, onChange, onPreview }: { draft: Postcar
       <motion.h2 className="postcard-section-heading" id="postcards-title" {...reveal}><img src={postcardHeading} width="353" height="126" alt="Send a little sunshine" /></motion.h2>
       <motion.fieldset className="postcard-design-field" {...reveal}>
         <legend>Design</legend>
-        <div className="postcard-designs">{postcardDesigns.map((design, index) => <label className="postcard-design" key={design.src}>
+        <div className="postcard-designs">{postcardDesigns.map((design, index) => <motion.label className="postcard-design" key={design.src} whileTap={reduce ? undefined : { scale: .94, rotate: -8 }} transition={{ duration: .2, ease: 'easeOut' }}>
           <input type="radio" name="postcard-design" checked={draft.template === index} onChange={() => onChange({ ...draft, template: index })} aria-label={design.label} />
           <img src={design.src} alt="" width="98" height="147" loading="lazy" />
-        </label>)}</div>
+        </motion.label>)}</div>
       </motion.fieldset>
       <motion.fieldset className="postcard-message-field" {...reveal}>
         <legend>Message</legend>

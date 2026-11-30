@@ -1,7 +1,7 @@
 import blue from './assets/postcards/blue-lemons.webp'
 import yellow from './assets/postcards/yellow-lemons.webp'
 import slices from './assets/postcards/lemon-slices.webp'
-import lemon from './assets/figma-hero/lemon-face-holographic.webp'
+import type { LemonMood } from './lemonMoods'
 
 export const postcardDesigns = [
   { src: blue, label: 'Lemons on blue' },
@@ -148,12 +148,12 @@ export async function renderPostcard(draft: PostcardDraft, aspect = 2 / 3, viewp
   return pngFile(canvas, 'lemon-day-postcard.png')
 }
 
-export async function renderLemonReward() {
-  const image = await loadImage(lemon)
+export async function renderLemonReward(mood: LemonMood) {
+  const image = await loadImage(mood.image)
   const canvas = document.createElement('canvas')
-  canvas.width = 1080; canvas.height = 810
+  canvas.width = 1080; canvas.height = Math.round(1080 * image.naturalHeight / image.naturalWidth)
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Could not prepare your lemon.')
-  ctx.drawImage(image, 0, 0, 1080, 810)
-  return pngFile(canvas, 'my-lemon-day-lemon.png')
+  if (!ctx) throw new Error('Could not prepare your mood image')
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+  return pngFile(canvas, `lemon-day-${mood.id}-mood.png`)
 }

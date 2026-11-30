@@ -13,7 +13,7 @@ import './MobileHero.css'
 export default function MobileHero() {
   const heroRef = useRef<HTMLElement>(null)
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
-  const [unit, setUnit] = useState(() => window.innerWidth / 390)
+  const [unit, setUnit] = useState(() => Math.min(window.innerWidth / 390, window.innerHeight / 872))
   const [ready, setReady] = useState(false)
   const [buttonReady, setButtonReady] = useState(false)
   const [live, setLive] = useState(false)
@@ -35,8 +35,8 @@ export default function MobileHero() {
     const hero = heroRef.current
     if (!hero) return
     const observer = new ResizeObserver(([entry]) => {
-      const { width } = entry.contentRect
-      if (width > 0) setUnit(width / 390)
+      const { width, height } = entry.contentRect
+      if (width > 0 && height > 0) setUnit(Math.min(width / 390, height / 872))
     })
     observer.observe(hero)
     return () => observer.disconnect()

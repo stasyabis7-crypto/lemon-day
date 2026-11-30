@@ -64,7 +64,7 @@ export function MobileChallenge({ values, onToggle, onCelebrate }: { values: boo
         </motion.label>)}
       </div>
       <div className="challenge-progress" role="progressbar" aria-label="Your little sunshine progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={count} aria-valuetext={`${count} of 3 little things completed`}><motion.span initial={false} animate={{ scaleX: count / 3 }} transition={{ duration: reduce ? 0 : .55, ease: [.2, .7, .2, 1] }} /></div>
-      {count === 3 ? <button className="challenge-progress-count challenge-reward-link" type="button" onClick={onCelebrate}>3 of 3 · See your lemon</button> : <p className="challenge-progress-count" aria-live="polite">{count} of 3</p>}
+      {count === 3 ? <button className="challenge-progress-count challenge-reward-link" type="button" onClick={onCelebrate}>3 of 3 · See your mood</button> : <p className="challenge-progress-count" aria-live="polite">{count} of 3</p>}
       <div className="challenge-final-leaf" aria-hidden="true"><div><img src={lemonLeaf} alt="" loading="lazy" /></div></div>
     </div>
   </section>

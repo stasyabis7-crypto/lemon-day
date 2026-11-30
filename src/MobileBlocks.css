@@ -1,6 +1,7 @@
 .mobile-site { background: #fff; overflow: clip; font-family: 'Onest', system-ui, sans-serif; color: #27362c; }
 .desktop-notice { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 24px; text-align: center; background: #fff; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
 .desktop-notice h1 { max-width: 440px; margin: 4px 0 0; font-size: 32px; line-height: 1.15; letter-spacing: -1px; }
+.desktop-notice > img { width: 200px; height: 150px; object-fit: contain; }
 .desktop-notice p { margin: 0; font-size: 18px; line-height: 1.5; }
 .recipe-artwork { width: 100%; height: 100%; position: relative; overflow: hidden; }
 .recipe-artwork-inner { position: absolute; inset: 0; transform: rotate(180deg); }
@@ -59,3 +60,10 @@
   .toast { background: #27362c; font-family: 'Onest', sans-serif; }
 }
 @keyframes challenge-tick { 50% { transform: scale(1.15) rotate(-8deg); } }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .challenge-final-leaf { transform-origin: 75% 80%; animation: challenge-leaf-sway 5.6s ease-in-out infinite; }
+  .challenge-citrus-one { transform-origin: 70% 60%; animation: challenge-citrus-sway 6.4s ease-in-out infinite; }
+  .challenge-citrus-two { transform-origin: 50% 70%; animation: challenge-citrus-sway 7.2s ease-in-out -2s infinite reverse; }
+}
+@keyframes challenge-leaf-sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(2deg); } }
+@keyframes challenge-citrus-sway { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(1.2deg); } }

@@ -16,7 +16,8 @@
 @media (max-width: 767px) {
   .header, .hero { display: none; }
   .mobile-hero {
-    --hero-drift: 3.0769231cqw;
+    --hero-unit: min(.2564102564cqw, .1146788991cqh);
+    --hero-drift: calc(var(--hero-unit) * 12);
     display: block;
     position: relative;
     z-index: 1;
@@ -28,32 +29,32 @@
     container-type: size;
   }
   .mobile-hero-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .mobile-hero-blue { position: absolute; inset: 0 auto auto 0; z-index: 1; width: 100%; height: 84.7477064%; overflow: clip; isolation: isolate; border-bottom-right-radius: 26.9230769% 14.2083897%; }
+  .mobile-hero-blue { position: absolute; inset: 0 auto auto 0; z-index: 1; width: 100%; height: 84.7477064%; overflow: visible; isolation: isolate; }
   .mobile-hero-title { display: contents; }
-  .mobile-hero-word { position: absolute; left: 50.6410256%; width: min(90.5128205cqw, 40.4816514cqh); height: min(24.1025641cqw, 10.7798165cqh); margin: 0; transform: translateX(-50%); }
+  .mobile-hero-word { position: absolute; left: 50.6410256%; width: calc(var(--hero-unit) * 353); height: calc(var(--hero-unit) * 94); margin: 0; transform: translateX(-50%); }
   .mobile-hero-word-lemon { top: 29.2286874%; z-index: 4; }
   .mobile-hero-word-day { top: 44.3843031%; z-index: 1; }
   .mobile-hero-letter { display: block; position: absolute; transform-origin: center; }
   .mobile-hero-glyph { display: block; width: 100%; height: 100%; max-width: none; }
-  .mobile-hero-caption-position { position: absolute; z-index: 5; left: 50.1282051%; top: 16.6441137%; width: min(27.9487179cqw, 12.5000000cqh); transform: translateX(-50%); }
-  .mobile-hero-caption { margin: 0; color: #fff; font-family: 'Onest', sans-serif; font-size: min(5.1282051cqw, 2.2935780cqh); font-weight: 400; line-height: 1.3; text-align: center; white-space: nowrap; }
+  .mobile-hero-caption-position { position: absolute; z-index: 5; left: 50.1282051%; top: 16.6441137%; width: calc(var(--hero-unit) * 109); transform: translateX(-50%); }
+  .mobile-hero-caption { margin: 0; color: #fff; font-family: 'Onest', sans-serif; font-size: calc(var(--hero-unit) * 20); font-weight: 400; line-height: 1.3; text-align: center; white-space: nowrap; }
   .mobile-hero-caption span { display: block; }
-  .mobile-hero-straw-position { position: absolute; z-index: 0; left: calc(50.6410256% + min(16.2820513cqw, 7.2821101cqh)); top: 43.0311231%; width: 11.9230769cqw; aspect-ratio: 46.5 / 39; pointer-events: none; }
+  .mobile-hero-straw-position { position: absolute; z-index: 0; left: calc(50.6410256% + var(--hero-unit) * 63.5); top: 43.0311231%; width: calc(var(--hero-unit) * 46.5); aspect-ratio: 46.5 / 39; pointer-events: none; }
   .mobile-hero-straw { position: relative; width: 100%; height: 100%; }
   .mobile-hero-straw img { position: absolute; top: -4.02%; left: -4.31%; width: 107.0025806%; height: 107.8423077%; max-width: none; }
-  .mobile-hero-lemon-date { position: absolute; z-index: 2; left: -35.6410256%; top: 51.6914750%; width: 115.8974359cqw; aspect-ratio: 4 / 3; pointer-events: none; }
+  .mobile-hero-lemon-date { position: absolute; z-index: 2; left: calc(50.6410256% - var(--hero-unit) * 336.5); top: 51.6914750%; width: calc(var(--hero-unit) * 452); aspect-ratio: 4 / 3; pointer-events: none; }
   .mobile-hero-lemon-date img, .mobile-hero-image-motion img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
   .mobile-hero-rotated { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .mobile-hero-image-base { flex: none; }
   .mobile-hero-image-motion, .mobile-hero-drift { position: relative; width: 100%; height: 100%; }
-  .mobile-hero-lemon-face { z-index: 3; top: -13.2611637%; left: 46.1538462%; width: 159.6405128cqw; aspect-ratio: 622.598 / 658.187; }
+  .mobile-hero-lemon-face { z-index: -1; top: -13.2611637%; left: calc(50.6410256% - var(--hero-unit) * 17.5); width: calc(var(--hero-unit) * 622.598); aspect-ratio: 622.598 / 658.187; }
   .mobile-hero-lemon-face .mobile-hero-image-base { width: 84.6796809%; height: 60.0756320%; transform: matrix(.5590898991, .8291070461, -.8291070461, .5590898991, 0, 0); }
-  .mobile-hero-lemon-top { z-index: 6; top: -19.9052774%; left: -39.5666667%; width: 85.8064103cqw; aspect-ratio: 334.645 / 409.603; }
+  .mobile-hero-lemon-top { z-index: 6; top: -19.9052774%; left: calc(50.6410256% - var(--hero-unit) * 351.81); width: calc(var(--hero-unit) * 334.645); aspect-ratio: 334.645 / 409.603; }
   .mobile-hero-lemon-top .mobile-hero-image-base { width: 109.9508434%; height: 67.3723093%; transform: matrix(-.1704745442, .9853621125, -.9853621125, -.1704745442, 0, 0); }
-  .mobile-hero-cta { position: absolute; z-index: 7; left: 8.2051282%; top: 82.6792963%; width: 83.5897436%; height: min(24.6153846cqw, 11.0091743cqh); display: flex; justify-content: center; align-items: center; padding: 0; border: 0; border-radius: 999px; background: #faed7c; color: #27362c; font-family: 'Onest', sans-serif; font-size: max(14px, min(5.1282051cqw, 2.2935780cqh)); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; white-space: nowrap; }
+  .mobile-hero-cta { position: absolute; z-index: 7; left: 8.2051282%; top: 82.6792963%; width: 83.5897436%; height: calc(var(--hero-unit) * 96); display: flex; justify-content: center; align-items: center; padding: 0; border: 0; border-radius: 999px; background: #faed7c; color: #27362c; font-family: 'Onest', sans-serif; font-size: max(14px, calc(var(--hero-unit) * 20)); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; white-space: nowrap; }
   .mobile-hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
   .mobile-hero-cta:active { background: #fff5a5; }
-  .mobile-hero-final-leaf { z-index: 8; left: 66.9230769%; top: 55.7510149%; width: 120.6487179cqw; aspect-ratio: 470.53 / 507.986; }
+  .mobile-hero-final-leaf { z-index: 8; left: calc(50.6410256% + var(--hero-unit) * 63.5); top: 55.7510149%; width: calc(var(--hero-unit) * 470.53); aspect-ratio: 470.53 / 507.986; }
   .mobile-hero-final-leaf .mobile-hero-image-base { width: 86.9929654%; height: 60.4339490%; transform: matrix(-.5000000596, -.8660253882, .8660253882, -.5000000596, 0, 0); }
   .mobile-hero-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mobile-hero ~ .choose { background: #fff; }

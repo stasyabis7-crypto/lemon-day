@@ -1,11 +1,15 @@
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 import { useBottomSheet } from './useBottomSheet'
 import type { Recipe } from './recipes'
 import { RecipeArtwork } from './MobileBlocks'
 import './RecipeSheet.css'
 
 export default function RecipeSheet({ recipe, onClose, onMade }: { recipe: Recipe; onClose: () => void; onMade: () => void }) {
-  const { dialogRef, closing, requestClose, grabProps, panelStyle } = useBottomSheet(onClose)
+  const made = useRef(false)
+  const { dialogRef, closing, requestClose, grabProps, panelStyle } = useBottomSheet(() => {
+    onClose()
+    if (made.current) onMade()
+  })
   const titleId = useId()
 
   return <dialog ref={dialogRef} className="recipe-sheet" id="recipe-sheet" aria-labelledby={titleId} data-closing={closing} onCancel={event => { event.preventDefault(); requestClose() }} onClick={event => { if (event.target === event.currentTarget) requestClose() }}>
@@ -24,7 +28,7 @@ export default function RecipeSheet({ recipe, onClose, onMade }: { recipe: Recip
         <section className="recipe-sheet-ingredients" aria-label="Ingredients"><h3>What you’ll need</h3><ul>{recipe.ingredients.map(item => <li key={item}>{item}</li>)}</ul></section>
         <section className="recipe-sheet-method" aria-label="Method"><h3>Let’s make it</h3><ol>{recipe.steps.map((step, index) => <li key={step}><span aria-hidden="true">{index + 1}</span><p>{step}</p></li>)}</ol></section>
       </div>
-      <div className="recipe-sheet-footer"><button type="button" disabled={closing} onClick={() => { onMade(); requestClose() }}>I made this!</button></div>
+      <div className="recipe-sheet-footer"><button type="button" disabled={closing} onClick={() => { made.current = true; requestClose() }}>I made this!</button></div>
     </div>
   </dialog>
 }

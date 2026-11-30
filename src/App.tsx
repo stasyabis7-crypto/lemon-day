@@ -5,7 +5,10 @@ import { MobileRecipes, MobileChallenge } from './MobileBlocks'
 import RecipeSheet from './RecipeSheet'
 import type { Recipe } from './recipes'
 import { PostcardSection, PostcardPreviewSheet } from './Postcards'
-import { readPostcardDraft, renderLemonReward } from './postcardImage'
+import { readPostcardDraft } from './postcardImage'
+import { pickLemonMood } from './lemonMoods'
+import type { LemonMood } from './lemonMoods'
+import lemonDate from './assets/figma-hero/lemon-date-holographic.webp'
 import ChallengeSuccess from './ChallengeSuccess'
 
 function App() {
@@ -16,7 +19,7 @@ function App() {
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
-  if (!isMobile) return <main className="desktop-notice"><LemonMark size={68} /><h1>Сайт доступен только на мобильном</h1><p>Открой Lemon Day на телефоне.</p></main>
+  if (!isMobile) return <main className="desktop-notice"><img src={lemonDate} width="200" height="150" alt="A lemon with a 30 November sticker" /><h1>Lemon Day is made for mobile</h1><p>Open Lemon Day on your phone</p></main>
   return <MobilePage />
 }
 
@@ -25,53 +28,42 @@ function MobilePage() {
   const [challenge, setChallenge] = useState<boolean[]>([false, false, false])
   const [draft, setDraft] = useState(readPostcardDraft)
   const [preview, setPreview] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [reward, setReward] = useState<LemonMood | null>(null)
   const [completionPending, setCompletionPending] = useState(false)
-  const [lemonFile, setLemonFile] = useState<File | null>(null)
-  const [toast, setToast] = useState('')
+  const lastMood = useRef<LemonMood['id'] | undefined>(undefined)
   const count = challenge.filter(Boolean).length
   const previousCount = useRef(count)
+  const showReward = useCallback(() => {
+    const mood = pickLemonMood(lastMood.current)
+    lastMood.current = mood.id
+    setCompletionPending(false)
+    setReward(mood)
+  }, [])
 
   useEffect(() => {
-    if (count === 3 && previousCount.current < 3) setCompletionPending(true)
-    if (count < 3) setCompletionPending(false)
+    if (count === 3 && previousCount.current < 3 && !reward) setCompletionPending(true)
+    if (count < 3 || reward) setCompletionPending(false)
     previousCount.current = count
-  }, [count])
+  }, [count, reward])
   useEffect(() => {
     try { sessionStorage.setItem('lemon-postcard', JSON.stringify(draft)) } catch { /* The editor still works without storage. */ }
   }, [draft])
   useEffect(() => {
-    let cancelled = false
-    renderLemonReward().then(file => { if (!cancelled) setLemonFile(file) }).catch(() => { /* Retry when the reward is opened. */ })
-    return () => { cancelled = true }
-  }, [])
-  useEffect(() => {
-    if (!success || lemonFile) return
-    let cancelled = false
-    renderLemonReward().then(file => { if (!cancelled) setLemonFile(file) }).catch(() => { if (!cancelled) setToast('Could not prepare your lemon. Please close and reopen the celebration.') })
-    return () => { cancelled = true }
-  }, [success, lemonFile])
-  useEffect(() => {
-    if (!completionPending || count !== 3 || recipe || preview) return
-    const timer = window.setTimeout(() => { setSuccess(true); setCompletionPending(false) }, 850)
+    if (!completionPending || count !== 3 || recipe || preview || reward) return
+    const timer = window.setTimeout(showReward, 850)
     return () => window.clearTimeout(timer)
-  }, [completionPending, count, recipe, preview])
+  }, [completionPending, count, recipe, preview, reward, showReward])
   useEffect(() => {
     if (window.location.hash !== '#postcards') return
     const frame = window.requestAnimationFrame(() => document.getElementById('postcards')?.scrollIntoView({ behavior: 'instant' }))
     return () => window.cancelAnimationFrame(frame)
   }, [])
-  useEffect(() => {
-    if (!toast) return
-    const timer = window.setTimeout(() => setToast(''), 3500)
-    return () => window.clearTimeout(timer)
-  }, [toast])
   const closeRecipe = useCallback(() => setRecipe(null), [])
-  const closeSuccess = useCallback(() => setSuccess(false), [])
+  const closeSuccess = useCallback(() => setReward(null), [])
   const markRecipeMade = useCallback(() => {
     setChallenge(values => values.map((value, index) => index === 0 ? true : value))
-    setToast('Something lemony: done!')
-  }, [])
+    showReward()
+  }, [showReward])
   const markKindness = useCallback(() => {
     setChallenge(values => values.map((value, index) => index === 2 ? true : value))
   }, [])
@@ -83,24 +75,12 @@ function MobilePage() {
       <MobileHero />
       <MobileRecipes onOpen={setRecipe} />
       <PostcardSection draft={draft} onChange={setDraft} onPreview={openPreview} />
-      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={() => { setCompletionPending(false); setSuccess(true) }} />
+      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={showReward} />
     </main>
     {preview && <PostcardPreviewSheet draft={draft} onBack={closePreview} onShared={markKindness} />}
     {recipe && <RecipeSheet recipe={recipe} onClose={closeRecipe} onMade={markRecipeMade} />}
-    {success && <ChallengeSuccess file={lemonFile} onClose={closeSuccess} onShared={markKindness} />}
-    {toast && <div className="toast" role="status">{toast}</div>}
+    {reward && <ChallengeSuccess key={reward.id} mood={reward} onClose={closeSuccess} onShared={markKindness} />}
   </>
 }
-
-function LemonMark({ size = 44 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="23" fill="#F6D649" stroke="#435B35" strokeWidth="3" />
-      <path d="M32 9v46M9 32h46M16 16l32 32M48 16L16 48" stroke="#FFFDF5" strokeWidth="2" opacity=".8" />
-      <path d="M34 12c2-7 9-9 15-7-1 7-7 11-15 7Z" fill="#435B35" />
-    </svg>
-  )
-}
-
 
 export default App

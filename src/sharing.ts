@@ -1,5 +1,8 @@
+import { moodPhrase } from './lemonMoods'
+import type { LemonMood } from './lemonMoods'
+
 export const POSTCARD_SHARE_TEXT = 'Hi! I want to share a sunshine with you) You can do the same here'
-export const LEMON_SHARE_TEXT = 'Я получил лимончик, получи и ты в Lemon Day 🍋'
+export const LEMON_SHARE_TEXT = 'Here’s my mood today 🍋 Find your own at Lemon Day'
 
 export function siteLink(anchor = '') {
   const url = new URL(import.meta.env.BASE_URL, window.location.origin)
@@ -7,10 +10,10 @@ export function siteLink(anchor = '') {
   return url.href
 }
 
-export function imageShareData(file: File, kind: 'postcard' | 'lemon'): ShareData {
+export function imageShareData(file: File, kind: 'postcard' | 'lemon', mood?: LemonMood): ShareData {
   return {
-    title: kind === 'postcard' ? 'A little sunshine for you · Lemon Day' : 'My Lemon Day lemon',
-    text: kind === 'postcard' ? POSTCARD_SHARE_TEXT : LEMON_SHARE_TEXT,
+    title: kind === 'postcard' ? 'A little sunshine for you · Lemon Day' : 'My mood today · Lemon Day',
+    text: kind === 'postcard' ? POSTCARD_SHARE_TEXT : mood ? `Today I’m ${moodPhrase(mood)} 🍋 ${mood.description}. What’s your mood?` : LEMON_SHARE_TEXT,
     url: siteLink(kind === 'postcard' ? 'postcards' : ''),
     files: [file],
   }
@@ -30,8 +33,8 @@ export function downloadImage(file: File) {
 export type ShareResult = 'shared' | 'cancelled' | 'saved-and-copied' | 'saved'
 
 // Files are prepared before the tap, so native sharing keeps its user activation.
-export async function shareImage(file: File, kind: 'postcard' | 'lemon'): Promise<ShareResult> {
-  const data = imageShareData(file, kind)
+export async function shareImage(file: File, kind: 'postcard' | 'lemon', mood?: LemonMood): Promise<ShareResult> {
+  const data = imageShareData(file, kind, mood)
   if (navigator.share && navigator.canShare?.(data)) {
     try {
       await navigator.share(data)
