@@ -23,7 +23,7 @@ export function createConfetti(width: number, height: number, seed = 42): Confet
       x: left ? -size : width + size,
       y: height * (row + .15 + random() * .7) / 8,
       vx: direction * (width * depth + size) * horizontalDrag,
-      vy: -height * (.1 + random() * .25),
+      vy: -height * (.24 + random() * .24),
       gravity: height * (leaf ? .44 + random() * .18 : .72 + random() * .25),
       airDrag: leaf ? 1 + random() * .15 : .35 + random() * .25,
       horizontalDrag,
