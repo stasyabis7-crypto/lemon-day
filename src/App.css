@@ -1,5 +1,5 @@
 .container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
-.section { padding: 96px 0; }
+.section { padding: 72px 0; }
 .header { position: sticky; top: 0; z-index: 50; height: 72px; background: rgba(255,253,245,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
 .header-inner { width: min(1200px, calc(100% - 64px)); height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-size: 21px; font-weight: 800; }

@@ -164,7 +164,6 @@ function App() {
             <div className="hero-copy">
               <span className="date-pill">November 30</span>
               <h1>A little sunshine for a grey day.</h1>
-              <p>Lemon recipes, little acts of kindness, brighter November days.</p>
               <div className="button-row">
                 <a className="button yellow" href="#choose">Pick your moment</a>
                 <a className="button outline" href="#recipes">Browse recipes</a>
@@ -174,16 +173,6 @@ function App() {
               <div className="sun-rays"></div>
               <LemonMark size={220} />
               <span className="spark spark-one">✦</span><span className="spark spark-two">✦</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="why section">
-          <div className="container">
-            <div className="section-heading"><span className="eyebrow">Why Lemon Day?</span><h2>Small things. Brighter days.</h2></div>
-            <p className="why-copy">A little warmth, colour, and kindness for November 30.</p>
-            <div className="accent-grid">
-              <div><span>☀</span><strong>A little warmth</strong></div><div><span>◉</span><strong>A little colour</strong></div><div><span>♡</span><strong>A little kindness</strong></div>
             </div>
           </div>
         </section>
@@ -211,7 +200,7 @@ function App() {
             <div className="recipe-grid">
               {recipes.map(item => <article className="recipe-card" key={item.id}>
                 <div className="recipe-image" style={{ background: item.color }}><span>{item.emoji}</span></div>
-                <div className="card-body"><h3>{item.title}</h3><p>{item.description}</p><div className="recipe-meta"><span>Approx. {item.time}</span><button type="button" onClick={() => setRecipe(item)}>View recipe</button></div></div>
+                <div className="card-body"><h3>{item.title}</h3><div className="recipe-meta"><span>{item.time}</span><button type="button" onClick={() => setRecipe(item)}>View recipe</button></div></div>
               </article>)}
             </div>
           </div>
