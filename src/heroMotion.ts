@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import type { MotionProps, Transition } from 'motion/react'
 
 // Geometry and keyframe values are exported from the user's Figma hero, frame 0:4.
-// Entrance animations play once on the website and hold the completed design.
+// Entrance animations play once; the component adds ambient motion afterward.
 type HeroId = 'straw' | 'caption' | 'lemonDate' | 'lemonFace' | 'lemonTop' | 'button' | 'leaf'
 type Entrance = {
   initial: Record<string, number>
@@ -62,25 +62,47 @@ const entrances: Record<HeroId, Entrance> = {
   },
 }
 
-export function getHeroMotion(id: HeroId, ready: boolean, reduceMotion: boolean): MotionProps {
-  const definition = entrances[id]
-  if (reduceMotion) {
+export const HEADER_GLITCH_SEQUENCE = ['LEMON-2', 'DAY-2', 'LEMON-0', 'DAY-1', 'LEMON-4', 'DAY-2', 'LEMON-1', 'DAY-0', 'LEMON-3']
+
+function scaleTranslations(target: Record<string, number | number[]>, unit: number) {
+  return Object.fromEntries(Object.entries(target).map(([key, value]) => {
+    const scale = key === 'x' || key === 'y' || key === '--motion-translate-x' || key === '--motion-translate-y' ? unit : 1
+    return [key, Array.isArray(value) ? value.map(number => number * scale) : value * scale]
+  }))
+}
+
+export function getHeroMotion(id: HeroId, ready: boolean, reduceMotion: boolean, unit = 1, settled = false): MotionProps {
+  const source = entrances[id]
+  const definition = { ...source, initial: scaleTranslations(source.initial, unit), animate: scaleTranslations(source.animate, unit) }
+  if (reduceMotion || settled) {
     const resting = Object.fromEntries(Object.entries({ ...definition.initial, ...definition.animate }).map(([key, value]) => [key, Array.isArray(value) ? (value.at(-1) ?? 0) : value]))
     return { ...definition, initial: false, animate: resting, transition: { duration: 0 } }
   }
   return { ...definition, animate: ready ? definition.animate : definition.initial, transition: ready ? definition.transition : { duration: 0 } }
 }
 
-export function textReveal(word: 'LEMON' | 'DAY', index: number, ready: boolean, reduceMotion: boolean): MotionProps {
+export function textReveal(word: 'LEMON' | 'DAY', index: number, ready: boolean, reduceMotion: boolean, unit = 1): MotionProps {
   const timing = word === 'LEMON'
     ? { start: .34, duration: .40566, stagger: .22717 }
     : { start: .89, duration: .461538, stagger: .258462 }
   const order = Math.abs(index - (word.length - 1) / 2)
-  const initial = { opacity: 0, y: 30, rotate: -7, scale: .86 }
+  const initial = { opacity: 0, y: 30 * unit, rotate: -7, scale: .86 }
   const final = { opacity: 1, y: 0, rotate: 0, scale: 1 }
   return {
     initial: reduceMotion ? false : initial,
     animate: reduceMotion || ready ? final : initial,
     transition: reduceMotion || !ready ? { duration: 0 } : { duration: timing.duration, delay: timing.start + order * timing.stagger, ease: [0, 0, .58, 1] },
+  }
+}
+
+export function getStrawDropMotion(unit: number, reduceMotion: boolean): MotionProps {
+  const final = { opacity: 1, x: 0, y: 0, rotate: 0 }
+  if (reduceMotion) return { ...entrances.straw, initial: false, animate: final, transition: { duration: 0 } }
+  return {
+    style: entrances.straw.style,
+    transformTemplate,
+    initial: { opacity: 0, x: 18 * unit, y: -70 * unit, rotate: 18 },
+    animate: { opacity: [0, 0, 1, 1, 1], x: [18 * unit, 18 * unit, -unit, 0, 0], y: [-70 * unit, -70 * unit, 3 * unit, -2 * unit, 0], rotate: [18, 18, -3, 1, 0] },
+    transition: { duration: .68, times: [0, .18, .72, .9, 1], ease: ['linear', 'easeOut', 'easeInOut', 'easeInOut'], repeat: 0 },
   }
 }
