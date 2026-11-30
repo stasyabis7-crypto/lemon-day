@@ -124,7 +124,6 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [choice, setChoice] = useState<string | null>(null)
   const [recipe, setRecipe] = useState<typeof recipes[number] | null>(null)
   const [storyModal, setStoryModal] = useState(false)
@@ -151,10 +150,6 @@ function App() {
       <header className="header">
         <div className="header-inner">
           <a className="brand" href="#top" aria-label="Lemon Day home"><LemonMark size={38} /><span>Lemon Day</span></a>
-          <button className="menu-button" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
-          <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
-            {['Celebrate', 'Recipes', 'Stories', 'Postcards'].map(label => <a key={label} href={`#${label.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
-          </nav>
         </div>
       </header>
 

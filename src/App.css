@@ -3,10 +3,6 @@
 .header { position: sticky; top: 0; z-index: 50; height: 72px; background: rgba(255,253,245,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
 .header-inner { width: min(1200px, calc(100% - 64px)); height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-size: 21px; font-weight: 800; }
-.nav { display: flex; gap: 34px; }
-.nav a { text-decoration: none; font-weight: 700; color: var(--muted); }
-.nav a:hover { color: var(--ink); }
-.menu-button { display: none; }
 
 .hero { min-height: 590px; display: flex; align-items: center; background: linear-gradient(120deg, #FFFDF5 65%, #F5F0DE 65%); padding-top: 48px; }
 .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; }
@@ -149,10 +145,6 @@ legend, .postcard-controls > label { font-weight: 800; margin-bottom: 10px; }
   .header { height: 64px; }
   .brand { font-size: 18px; }
   .brand svg { width: 34px; }
-  .menu-button { display: block; border: 1px solid var(--border); background: var(--cream); border-radius: 999px; min-height: 42px; padding: 8px 14px; }
-  .nav { display: none; position: absolute; top: 63px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--border); padding: 16px 20px 20px; }
-  .nav.open { display: grid; gap: 4px; }
-  .nav a { padding: 12px; }
   .section { padding: 68px 0; }
   .hero { min-height: auto; padding: 54px 0 40px; }
   .hero-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
