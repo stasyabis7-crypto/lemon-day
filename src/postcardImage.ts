@@ -18,7 +18,7 @@ export function readPostcardDraft(): PostcardDraft {
   try {
     const draft = JSON.parse(sessionStorage.getItem('lemon-postcard') || 'null')
     if (draft && Number.isInteger(draft.template) && draft.template >= 0 && draft.template < 3 && typeof draft.message === 'string' && typeof draft.personal === 'string') {
-      return { template: draft.template, message: draft.message.slice(0, 140) || postcardMessages[0], personal: draft.personal.slice(0, 140) }
+      return { template: draft.template, message: draft.personal.trim() ? '' : draft.message.slice(0, 140), personal: draft.personal.slice(0, 140) }
     }
   } catch { /* Drafts are optional when storage is unavailable. */ }
   return defaultPostcard

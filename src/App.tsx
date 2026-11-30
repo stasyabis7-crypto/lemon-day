@@ -22,12 +22,7 @@ function App() {
 
 function MobilePage() {
   const [recipe, setRecipe] = useState<Recipe | null>(null)
-  const [challenge, setChallenge] = useState<boolean[]>(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('lemon-challenge') || 'null')
-      return Array.isArray(saved) && saved.length === 3 ? saved.map(Boolean) : [false, false, false]
-    } catch { return [false, false, false] }
-  })
+  const [challenge, setChallenge] = useState<boolean[]>([false, false, false])
   const [draft, setDraft] = useState(readPostcardDraft)
   const [preview, setPreview] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -38,11 +33,10 @@ function MobilePage() {
   const previousCount = useRef(count)
 
   useEffect(() => {
-    try { localStorage.setItem('lemon-challenge', JSON.stringify(challenge)) } catch { /* Private browsing can disable storage. */ }
     if (count === 3 && previousCount.current < 3) setCompletionPending(true)
     if (count < 3) setCompletionPending(false)
     previousCount.current = count
-  }, [challenge, count])
+  }, [count])
   useEffect(() => {
     try { sessionStorage.setItem('lemon-postcard', JSON.stringify(draft)) } catch { /* The editor still works without storage. */ }
   }, [draft])
@@ -89,7 +83,7 @@ function MobilePage() {
       <MobileHero />
       <MobileRecipes onOpen={setRecipe} />
       <PostcardSection draft={draft} onChange={setDraft} onPreview={openPreview} />
-      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={() => setSuccess(true)} />
+      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={() => { setCompletionPending(false); setSuccess(true) }} />
     </main>
     {preview && <PostcardPreviewSheet draft={draft} onBack={closePreview} onShared={markKindness} />}
     {recipe && <RecipeSheet recipe={recipe} onClose={closeRecipe} onMade={markRecipeMade} />}

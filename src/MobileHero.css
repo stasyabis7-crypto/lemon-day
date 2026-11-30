@@ -16,7 +16,7 @@
 @media (max-width: 767px) {
   .header, .hero { display: none; }
   .mobile-hero {
-    --hero-drift: min(3.0769231cqw, 1.3761468cqh);
+    --hero-drift: 3.0769231cqw;
     display: block;
     position: relative;
     z-index: 1;
@@ -38,22 +38,22 @@
   .mobile-hero-caption-position { position: absolute; z-index: 5; left: 50.1282051%; top: 16.6441137%; width: min(27.9487179cqw, 12.5000000cqh); transform: translateX(-50%); }
   .mobile-hero-caption { margin: 0; color: #fff; font-family: 'Onest', sans-serif; font-size: min(5.1282051cqw, 2.2935780cqh); font-weight: 400; line-height: 1.3; text-align: center; white-space: nowrap; }
   .mobile-hero-caption span { display: block; }
-  .mobile-hero-straw-position { position: absolute; z-index: 0; left: calc(50.6410256% + min(16.2820513cqw, 7.2821101cqh)); top: 43.0311231%; width: min(11.9230769cqw, 5.3325688cqh); aspect-ratio: 46.5 / 39; pointer-events: none; }
+  .mobile-hero-straw-position { position: absolute; z-index: 0; left: calc(50.6410256% + min(16.2820513cqw, 7.2821101cqh)); top: 43.0311231%; width: 11.9230769cqw; aspect-ratio: 46.5 / 39; pointer-events: none; }
   .mobile-hero-straw { position: relative; width: 100%; height: 100%; }
   .mobile-hero-straw img { position: absolute; top: -4.02%; left: -4.31%; width: 107.0025806%; height: 107.8423077%; max-width: none; }
-  .mobile-hero-lemon-date { position: absolute; z-index: 2; left: calc(-1 * min(35.6410256cqw, 15.9403670cqh)); top: 51.6914750%; width: min(115.8974359cqw, 51.8348624cqh); aspect-ratio: 4 / 3; pointer-events: none; }
+  .mobile-hero-lemon-date { position: absolute; z-index: 2; left: -35.6410256%; top: 51.6914750%; width: 115.8974359cqw; aspect-ratio: 4 / 3; pointer-events: none; }
   .mobile-hero-lemon-date img, .mobile-hero-image-motion img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
   .mobile-hero-rotated { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .mobile-hero-image-base { flex: none; }
   .mobile-hero-image-motion, .mobile-hero-drift { position: relative; width: 100%; height: 100%; }
-  .mobile-hero-lemon-face { z-index: 3; top: -13.2611637%; left: calc(100% - min(53.8461538cqw, 24.0825688cqh)); width: min(159.6405128cqw, 71.3988532cqh); aspect-ratio: 622.598 / 658.187; }
+  .mobile-hero-lemon-face { z-index: 3; top: -13.2611637%; left: 46.1538462%; width: 159.6405128cqw; aspect-ratio: 622.598 / 658.187; }
   .mobile-hero-lemon-face .mobile-hero-image-base { width: 84.6796809%; height: 60.0756320%; transform: matrix(.5590898991, .8291070461, -.8291070461, .5590898991, 0, 0); }
-  .mobile-hero-lemon-top { z-index: 6; top: -19.9052774%; left: calc(-1 * min(39.5666667cqw, 17.6961009cqh)); width: min(85.8064103cqw, 38.3767202cqh); aspect-ratio: 334.645 / 409.603; }
+  .mobile-hero-lemon-top { z-index: 6; top: -19.9052774%; left: -39.5666667%; width: 85.8064103cqw; aspect-ratio: 334.645 / 409.603; }
   .mobile-hero-lemon-top .mobile-hero-image-base { width: 109.9508434%; height: 67.3723093%; transform: matrix(-.1704745442, .9853621125, -.9853621125, -.1704745442, 0, 0); }
   .mobile-hero-cta { position: absolute; z-index: 7; left: 8.2051282%; top: 82.6792963%; width: 83.5897436%; height: min(24.6153846cqw, 11.0091743cqh); display: flex; justify-content: center; align-items: center; padding: 0; border: 0; border-radius: 999px; background: #faed7c; color: #27362c; font-family: 'Onest', sans-serif; font-size: max(14px, min(5.1282051cqw, 2.2935780cqh)); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; white-space: nowrap; }
   .mobile-hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
   .mobile-hero-cta:active { background: #fff5a5; }
-  .mobile-hero-final-leaf { z-index: 8; left: calc(100% - min(33.0769231cqw, 14.7935780cqh)); top: 55.7510149%; width: min(120.6487179cqw, 53.9598624cqh); aspect-ratio: 470.53 / 507.986; }
+  .mobile-hero-final-leaf { z-index: 8; left: 66.9230769%; top: 55.7510149%; width: 120.6487179cqw; aspect-ratio: 470.53 / 507.986; }
   .mobile-hero-final-leaf .mobile-hero-image-base { width: 86.9929654%; height: 60.4339490%; transform: matrix(-.5000000596, -.8660253882, .8660253882, -.5000000596, 0, 0); }
   .mobile-hero-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mobile-hero ~ .choose { background: #fff; }
