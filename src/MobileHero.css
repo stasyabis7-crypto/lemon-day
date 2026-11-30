@@ -1,13 +1,13 @@
 @font-face {
   font-family: 'Onest';
-  src: url('/fonts/onest-regular.ttf') format('truetype');
+  src: url('/fonts/onest-regular.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Onest';
-  src: url('/fonts/onest-bold.ttf') format('truetype');
+  src: url('/fonts/onest-bold.woff2') format('woff2');
   font-style: normal;
   font-weight: 700;
   font-display: swap;

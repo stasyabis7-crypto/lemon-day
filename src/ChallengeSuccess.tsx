@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m as motion, useReducedMotion } from 'motion/react'
 import { imageShareData, shareImage } from './sharing'
 import { renderLemonReward } from './postcardImage'
 import { moodPhrase } from './lemonMoods'

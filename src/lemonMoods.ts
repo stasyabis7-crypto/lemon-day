@@ -1,13 +1,13 @@
-import skater from './assets/lemon-moods/cutouts/skater.png'
-import musicLover from './assets/lemon-moods/cutouts/music-lover.png'
-import roller from './assets/lemon-moods/cutouts/roller.png'
-import bookworm from './assets/lemon-moods/cutouts/bookworm.png'
-import ukulele from './assets/lemon-moods/cutouts/ukulele.png'
-import photographer from './assets/lemon-moods/cutouts/photographer.png'
-import artist from './assets/lemon-moods/cutouts/artist.png'
-import dreamer from './assets/lemon-moods/cutouts/dreamer.png'
-import tennis from './assets/lemon-moods/cutouts/tennis.png'
-import sunny from './assets/lemon-moods/cutouts/sunny.png'
+import skater from './assets/web/moods/skater.webp'
+import musicLover from './assets/web/moods/music-lover.webp'
+import roller from './assets/web/moods/roller.webp'
+import bookworm from './assets/web/moods/bookworm.webp'
+import ukulele from './assets/web/moods/ukulele.webp'
+import photographer from './assets/web/moods/photographer.webp'
+import artist from './assets/web/moods/artist.webp'
+import dreamer from './assets/web/moods/dreamer.webp'
+import tennis from './assets/web/moods/tennis.webp'
+import sunny from './assets/web/moods/sunny.webp'
 
 export const lemonMoods = [
   { id: 'skater', name: 'Skater Lemon', image: skater, description: 'Bold, spontaneous, and ready to turn an ordinary day into a little adventure', alt: 'A cheerful lemon riding a skateboard in a red cap' },

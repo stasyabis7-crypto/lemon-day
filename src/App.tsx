@@ -1,15 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import MobileHero from './MobileHero'
 import { MobileRecipes, MobileChallenge } from './MobileBlocks'
-import RecipeSheet from './RecipeSheet'
 import type { Recipe } from './recipes'
-import { PostcardSection, PostcardPreviewSheet } from './Postcards'
-import { readPostcardDraft } from './postcardImage'
+import { PostcardSection } from './Postcards'
+import { readPostcardDraft } from './postcardData'
 import { pickLemonMood } from './lemonMoods'
 import type { LemonMood } from './lemonMoods'
-import lemonDate from './assets/figma-hero/lemon-date-holographic.webp'
-import ChallengeSuccess from './ChallengeSuccess'
+import lemonDate from './assets/web/hero/lemon-date-holographic.webp'
+
+const loadRecipeSheet = () => import('./RecipeSheet')
+const loadPostcardPreview = () => import('./PostcardPreviewSheet')
+const loadRewardSheet = () => import('./ChallengeSuccess')
+const RecipeSheet = lazy(loadRecipeSheet)
+const PostcardPreviewSheet = lazy(loadPostcardPreview)
+const ChallengeSuccess = lazy(loadRewardSheet)
 
 function App() {
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
@@ -49,6 +54,17 @@ function MobilePage() {
     try { sessionStorage.setItem('lemon-postcard', JSON.stringify(draft)) } catch { /* The editor still works without storage. */ }
   }, [draft])
   useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (connection?.saveData || connection?.effectiveType?.includes('2g')) return
+    let idle = 0
+    const preload = () => { void Promise.allSettled([loadRecipeSheet(), loadPostcardPreview(), loadRewardSheet()]) }
+    const timer = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(preload, { timeout: 2000 })
+      else preload()
+    }, 3000)
+    return () => { window.clearTimeout(timer); if (idle) window.cancelIdleCallback(idle) }
+  }, [])
+  useEffect(() => {
     if (!completionPending || count !== 3 || recipe || preview || reward) return
     const timer = window.setTimeout(showReward, 850)
     return () => window.clearTimeout(timer)
@@ -77,9 +93,11 @@ function MobilePage() {
       <PostcardSection draft={draft} onChange={setDraft} onPreview={openPreview} />
       <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={showReward} />
     </main>
-    {preview && <PostcardPreviewSheet draft={draft} onBack={closePreview} onShared={markKindness} />}
-    {recipe && <RecipeSheet recipe={recipe} onClose={closeRecipe} onMade={markRecipeMade} />}
-    {reward && <ChallengeSuccess key={reward.id} mood={reward} onClose={closeSuccess} onShared={markKindness} />}
+    <Suspense fallback={null}>
+      {preview && <PostcardPreviewSheet draft={draft} onBack={closePreview} onShared={markKindness} />}
+      {recipe && <RecipeSheet recipe={recipe} onClose={closeRecipe} onMade={markRecipeMade} />}
+      {reward && <ChallengeSuccess key={reward.id} mood={reward} onClose={closeSuccess} onShared={markKindness} />}
+    </Suspense>
   </>
 }
 

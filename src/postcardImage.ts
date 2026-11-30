@@ -1,30 +1,8 @@
-import blue from './assets/postcards/blue-lemons.webp'
-import yellow from './assets/postcards/yellow-lemons.webp'
-import slices from './assets/postcards/lemon-slices.webp'
+import { postcardDesigns, postcardText } from './postcardData'
+import type { PostcardDraft } from './postcardData'
 import type { LemonMood } from './lemonMoods'
 import { moodPhrase } from './lemonMoods'
 import { siteLink } from './sharing'
-
-export const postcardDesigns = [
-  { src: blue, label: 'Lemons on blue' },
-  { src: yellow, label: 'Lemons on yellow' },
-  { src: slices, label: 'Lemon slices' },
-] as const
-export const postcardMessages = ['A little sunshine, just for you 🌞', 'You bring colour to my grey days 🌈', 'Wish you were here. The kettle’s on 🫖'] as const
-export type PostcardDraft = { template: number; message: string; personal: string }
-export const defaultPostcard: PostcardDraft = { template: 0, message: postcardMessages[0], personal: '' }
-
-export function postcardText(draft: PostcardDraft) { return draft.personal.trim() || draft.message }
-
-export function readPostcardDraft(): PostcardDraft {
-  try {
-    const draft = JSON.parse(sessionStorage.getItem('lemon-postcard') || 'null')
-    if (draft && Number.isInteger(draft.template) && draft.template >= 0 && draft.template < 3 && typeof draft.message === 'string' && typeof draft.personal === 'string') {
-      return { template: draft.template, message: draft.personal.trim() ? '' : draft.message.slice(0, 140), personal: draft.personal.slice(0, 140) }
-    }
-  } catch { /* Drafts are optional when storage is unavailable. */ }
-  return defaultPostcard
-}
 
 const images = new Map<string, Promise<HTMLImageElement>>()
 export function loadImage(src: string) {
