@@ -6,7 +6,7 @@ import lemonFace from './assets/figma-hero/lemon-face-holographic.webp'
 import lemonLeaf from './assets/figma-hero/lemon-date.webp'
 import lemonTop from './assets/figma-hero/lemon-top.webp'
 import straw from './assets/figma-hero/straw.svg'
-import { getHeroMotion, getStrawDropMotion, textReveal, HERO_ENTRANCE_MS, HERO_REVEAL_DELAY, HERO_STRAW_REPLAY } from './heroMotion'
+import { getHeroMotion, textReveal, HERO_ENTRANCE_MS, HERO_REVEAL_DELAY } from './heroMotion'
 import { HERO_LETTERS } from './heroLetters'
 import './MobileHero.css'
 
@@ -19,15 +19,13 @@ export default function MobileHero() {
   const [live, setLive] = useState(false)
   const [inView, setInView] = useState(true)
   const [pageVisible, setPageVisible] = useState(() => document.visibilityState !== 'hidden')
-  const [strawReplay, setStrawReplay] = useState(0)
-  const [strawDropping, setStrawDropping] = useState(false)
   const reduceMotion = useReducedMotion() === true
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 767px)')
     const change = () => {
       setIsMobile(query.matches)
-      if (!query.matches) { setReady(false); setLive(false); setButtonReady(false); setStrawDropping(false) }
+      if (!query.matches) { setReady(false); setLive(false); setButtonReady(false) }
     }
     query.addEventListener('change', change)
     return () => query.removeEventListener('change', change)
@@ -79,18 +77,6 @@ export default function MobileHero() {
     return () => document.removeEventListener('visibilitychange', update)
   }, [])
 
-  useEffect(() => {
-    if (!live || reduceMotion || !inView || !pageVisible) return
-    let timer = 0
-    const replay = () => {
-      setStrawReplay(value => value + 1)
-      setStrawDropping(true)
-      timer = window.setTimeout(replay, HERO_STRAW_REPLAY.periodMs)
-    }
-    timer = window.setTimeout(replay, HERO_STRAW_REPLAY.delayMs)
-    return () => window.clearTimeout(timer)
-  }, [live, reduceMotion, inView, pageVisible])
-
   const animated = (id: Parameters<typeof getHeroMotion>[0]) => getHeroMotion(id, ready, reduceMotion, unit, live)
   if (!isMobile) return null
 
@@ -101,7 +87,7 @@ export default function MobileHero() {
       </svg>
       <div className="mobile-hero-blue" data-node-id="0:5">
         <div className="mobile-hero-straw-position" aria-hidden="true">
-          <motion.div className="mobile-hero-straw" key={`straw-${strawReplay}`} data-node-id="0:6" {...(strawDropping ? getStrawDropMotion(unit, reduceMotion) : animated('straw'))} onAnimationComplete={() => { if (strawDropping) setStrawDropping(false) }}>
+          <motion.div className="mobile-hero-straw" data-node-id="0:6" {...animated('straw')}>
             <img src={straw} width="49.7562" height="42.0585" alt="" />
           </motion.div>
         </div>

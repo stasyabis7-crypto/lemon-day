@@ -15,7 +15,6 @@ const transformTemplate: MotionProps['transformTemplate'] = (_, generated) => `v
 
 export const HERO_ENTRANCE_MS = 2250
 export const HERO_REVEAL_DELAY = .17
-export const HERO_STRAW_REPLAY = { periodMs: 2630, delayMs: 2720 }
 const entranceDuration = HERO_ENTRANCE_MS / 1000
 const lemonTransition: Transition = { duration: 1.35, delay: HERO_REVEAL_DELAY, ease: [.22, 1, .36, 1] }
 
@@ -96,17 +95,5 @@ export function textReveal(word: 'LEMON' | 'DAY', index: number, ready: boolean,
     initial: reduceMotion ? false : initial,
     animate: reduceMotion || ready ? final : initial,
     transition: reduceMotion || !ready ? { duration: 0 } : { duration: timing.duration / 2, delay: HERO_REVEAL_DELAY + order * timing.stagger / 2, ease: [0, 0, .58, 1] },
-  }
-}
-
-export function getStrawDropMotion(unit: number, reduceMotion: boolean): MotionProps {
-  const final = { opacity: 1, x: 0, y: 0, rotate: 0 }
-  if (reduceMotion) return { ...entrances.straw, initial: false, animate: final, transition: { duration: 0 } }
-  return {
-    style: entrances.straw.style,
-    transformTemplate,
-    initial: { opacity: 0, x: 18 * unit, y: -70 * unit, rotate: 18 },
-    animate: { opacity: [0, 0, 1, 1, 1], x: [18 * unit, 18 * unit, -unit, 0, 0], y: [-70 * unit, -70 * unit, 3 * unit, -2 * unit, 0], rotate: [18, 18, -3, 1, 0] },
-    transition: { duration: .68, times: [0, .1, .72, .9, 1], ease: ['linear', 'easeOut', 'easeInOut', 'easeInOut'], repeat: 0 },
   }
 }
