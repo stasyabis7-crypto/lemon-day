@@ -56,12 +56,12 @@ for (const [ua, touch] of [
   ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15', 5],
 ]) {
   const apple = fixture({ ua, touch })
-  assert.equal(await apple.share(), 'shared-image-and-copied')
-  assert.deepEqual(Object.keys(apple.calls.shares[0]), ['files'])
+  assert.equal(await apple.share(), 'shared')
   assert.equal(apple.calls.shares[0].files[0], file)
-  assert(apple.calls.copies[0].includes(site))
+  assert(apple.calls.shares[0].text.includes(site))
+  assert.equal(apple.calls.copies.length, 0)
 }
-console.log('PASS: iPhone and iPad share the actual image and copy its caption/link separately')
+console.log('PASS: iPhone and iPad receive the PNG and link together in the native share payload')
 
 for (const options of [{ files: false }, { noShare: true }, { probeError: true }, { error: new Error('Native share rejected') }]) {
   const fallback = fixture(options)
@@ -80,17 +80,16 @@ const denied = fixture({ files: false, noClipboard: true })
 assert.equal(await denied.share(), 'saved')
 assert.equal(denied.calls.downloads.length, 1)
 const appleDenied = fixture({ ua: 'iPhone', clipboardError: true })
-assert.equal(await appleDenied.share(), 'shared-image')
+assert.equal(await appleDenied.share(), 'shared')
 assert.equal(appleDenied.calls.shares[0].files[0], file)
+assert(appleDenied.calls.shares[0].text.includes(site))
 console.log('PASS: cancellation and clipboard denial never report a copied link or discard the image')
 
-let resolveCopy
-const copyPromise = new Promise(resolve => { resolveCopy = resolve })
-const immediate = fixture({ ua: 'iPhone', copyPromise })
+const immediate = fixture({ ua: 'iPhone' })
 const pending = immediate.share()
-assert.equal(immediate.calls.shares.length, 1, 'Native share must run synchronously in the tap, before the clipboard promise resolves')
-resolveCopy()
-assert.equal(await pending, 'shared-image-and-copied')
+assert.equal(immediate.calls.shares.length, 1, 'Native share must run synchronously in the tap')
+assert.equal(immediate.calls.copies.length, 0, 'Native sharing must include the caption without requiring clipboard access')
+assert.equal(await pending, 'shared')
 const postcard = fixture()
 assert.equal(await postcard.share('postcard'), 'shared')
 assert(postcard.calls.shares[0].text.includes(`${site}#postcards`))

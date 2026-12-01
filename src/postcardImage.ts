@@ -2,7 +2,6 @@ import { postcardDesigns, postcardText } from './postcardData'
 import type { PostcardDraft } from './postcardData'
 import type { LemonMood } from './lemonMoods'
 import { moodPhrase } from './lemonMoods'
-import { siteLink } from './sharing'
 
 const images = new Map<string, Promise<HTMLImageElement>>()
 export function loadImage(src: string) {
@@ -145,9 +144,6 @@ export async function renderLemonReward(mood: LemonMood) {
   ctx.fillStyle = '#faed7c'
   ctx.font = '700 80px Onest, sans-serif'
   ctx.fillText('LEMON DAY', 540, 160)
-  ctx.fillStyle = '#fff'
-  ctx.font = '700 28px Onest, sans-serif'
-  ctx.fillText('MY MOOD TODAY', 540, 220)
 
   const scale = Math.min(880 / image.naturalWidth, 950 / image.naturalHeight)
   const imageWidth = image.naturalWidth * scale
@@ -173,8 +169,5 @@ export async function renderLemonReward(mood: LemonMood) {
   description.forEach((line, index) => ctx.fillText(line, 540, 1505 + index * 54))
   ctx.font = '700 30px Onest, sans-serif'
   ctx.fillText('Find your lemon mood', 540, 1760)
-  const link = new URL(siteLink())
-  ctx.font = '400 28px Onest, sans-serif'
-  ctx.fillText(`${link.host}${link.pathname}`, 540, 1820)
   return pngFile(canvas, `lemon-day-${mood.id}-mood.png`)
 }
