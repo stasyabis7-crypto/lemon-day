@@ -1,95 +1,23 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { m as motion, useReducedMotion } from 'motion/react'
 import lemonDate from './assets/web/hero/lemon-date-holographic.webp'
 import lemonFace from './assets/web/hero/lemon-face-holographic.webp'
 import lemonLeaf from './assets/web/hero/lemon-date.webp'
 import lemonTop from './assets/web/hero/lemon-top.webp'
-import straw from './assets/figma-hero/straw.svg'
-import { getHeroMotion, textReveal, HERO_ENTRANCE_MS, HERO_REVEAL_DELAY } from './heroMotion'
+import straw from './assets/figma-hero/straw.svg?inline'
 import { HERO_LETTERS } from './heroLetters'
 import './MobileHero.css'
 
 export default function MobileHero() {
-  const heroRef = useRef<HTMLElement>(null)
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
-  const [unit, setUnit] = useState(() => Math.min(window.innerWidth / 390, window.innerHeight / 872))
-  const [ready, setReady] = useState(false)
-  const [buttonReady, setButtonReady] = useState(false)
-  const [live, setLive] = useState(false)
-  const [inView, setInView] = useState(true)
-  const [pageVisible, setPageVisible] = useState(() => document.visibilityState !== 'hidden')
-  const reduceMotion = useReducedMotion() === true
-
-  useEffect(() => {
-    const query = window.matchMedia('(max-width: 767px)')
-    const change = () => {
-      setIsMobile(query.matches)
-      if (!query.matches) { setReady(false); setLive(false); setButtonReady(false) }
-    }
-    query.addEventListener('change', change)
-    return () => query.removeEventListener('change', change)
-  }, [])
-
-  useLayoutEffect(() => {
-    const hero = heroRef.current
-    if (!hero) return
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect
-      if (width > 0 && height > 0) setUnit(Math.min(width / 390, height / 872))
-    })
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [isMobile])
-
-  useEffect(() => {
-    const hero = heroRef.current
-    if (!hero) return
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .05 })
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [isMobile])
-
-  useEffect(() => {
-    if (!isMobile) return
-    let cancelled = false
-    const images = Array.from(heroRef.current?.querySelectorAll('img') ?? [])
-    const assets = images.map(image => image.decode())
-    assets.push(
-      document.fonts.load('20px "Onest"').then(() => undefined),
-      document.fonts.load('700 20px "Onest"').then(() => undefined),
-    )
-    Promise.allSettled(assets).then(() => { if (!cancelled) setReady(true) })
-    return () => { cancelled = true }
-  }, [isMobile])
-
-  useEffect(() => {
-    if (!ready) return
-    if (reduceMotion) { setButtonReady(true); setLive(true); return }
-    const buttonTimer = window.setTimeout(() => setButtonReady(true), 1350)
-    const liveTimer = window.setTimeout(() => setLive(true), HERO_ENTRANCE_MS)
-    return () => { window.clearTimeout(buttonTimer); window.clearTimeout(liveTimer) }
-  }, [ready, reduceMotion])
-
-  useEffect(() => {
-    const update = () => setPageVisible(document.visibilityState !== 'hidden')
-    document.addEventListener('visibilitychange', update)
-    return () => document.removeEventListener('visibilitychange', update)
-  }, [])
-
-  const animated = (id: Parameters<typeof getHeroMotion>[0]) => getHeroMotion(id, ready, reduceMotion, unit, live)
-  if (!isMobile) return null
-
   return (
-    <section ref={heroRef} className="mobile-hero" aria-labelledby="mobile-hero-title" data-live={ready && !reduceMotion} data-visible={inView && pageVisible} style={{ '--hero-motion-delay': `${HERO_REVEAL_DELAY}s` } as CSSProperties}>
+    <section className="mobile-hero" aria-labelledby="mobile-hero-title">
       <svg className="mobile-hero-backdrop" viewBox="0 0 390 872" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0H390V634A105 105 0 0 1 285 739H133C61.1364 739 2.28239 796.1106 .122054 867.942L0 872V0Z" fill="#314cd9" />
       </svg>
       <div className="mobile-hero-blue" data-node-id="0:5">
         <div className="mobile-hero-straw-position" aria-hidden="true">
-          <motion.div className="mobile-hero-straw" data-node-id="0:6" {...animated('straw')}>
+          <div className="mobile-hero-straw" data-node-id="0:6">
             <img src={straw} width="49.7562" height="42.0585" alt="" />
-          </motion.div>
+          </div>
         </div>
 
         <h1 className="mobile-hero-title" id="mobile-hero-title" aria-label="LEMON DAY">
@@ -98,9 +26,9 @@ export default function MobileHero() {
               {HERO_LETTERS[word].map((letter, index) => {
                 const id = `${word}-${index}`
                 return (
-                  <motion.span className="mobile-hero-letter" key={id} style={{ left: `${letter.left}%`, top: `${letter.top}%`, width: `${letter.width}%`, height: `${letter.height}%` }} {...textReveal(word, index, ready, reduceMotion, unit)}>
+                  <span className="mobile-hero-letter" key={id} style={{ left: `${letter.left}%`, top: `${letter.top}%`, width: `${letter.width}%`, height: `${letter.height}%`, '--letter-delay': `${.17 + Math.abs(index - (word.length - 1) / 2) * (word === 'LEMON' ? .113585 : .129231)}s` } as CSSProperties}>
                     <img className="mobile-hero-glyph" src={letter.src} alt="" />
-                  </motion.span>
+                  </span>
                 )
               })}
             </span>
@@ -109,49 +37,49 @@ export default function MobileHero() {
 
         <div className="mobile-hero-lemon-date" data-node-id="0:8" aria-hidden="true">
           <div className="mobile-hero-drift mobile-hero-drift-date">
-            <motion.div className="mobile-hero-image-motion" {...animated('lemonDate')}>
+            <div className="mobile-hero-image-motion">
               <img src={lemonDate} width="1448" height="1086" alt="" fetchPriority="high" />
-            </motion.div>
+            </div>
           </div>
         </div>
 
         <div className="mobile-hero-rotated mobile-hero-lemon-face" data-node-id="0:9" aria-hidden="true">
           <div className="mobile-hero-image-base">
             <div className="mobile-hero-drift mobile-hero-drift-face">
-              <motion.div className="mobile-hero-image-motion" {...animated('lemonFace')}>
+              <div className="mobile-hero-image-motion">
                 <img src={lemonFace} width="1448" height="1086" alt="" fetchPriority="high" />
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="mobile-hero-caption-position">
-          <motion.p className="mobile-hero-caption" data-node-id="0:11" {...animated('caption')}>
+          <p className="mobile-hero-caption" data-node-id="0:11">
             <span>A little zest.</span><span>A lot of joy.</span>
-          </motion.p>
+          </p>
         </div>
 
         <div className="mobile-hero-rotated mobile-hero-lemon-top" data-node-id="0:12" aria-hidden="true">
           <div className="mobile-hero-image-base">
             <div className="mobile-hero-drift mobile-hero-drift-top">
-              <motion.div className="mobile-hero-image-motion" {...animated('lemonTop')}>
+              <div className="mobile-hero-image-motion">
                 <img src={lemonTop} width="1448" height="1086" alt="" fetchPriority="high" />
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
 
         <time className="mobile-hero-sr-only" dateTime="2026-11-30">30th of November</time>
-        <motion.a className="mobile-hero-cta" href="#choose" data-node-id="0:13" tabIndex={buttonReady ? 0 : -1} {...animated('button')}>
+        <a className="mobile-hero-cta" href="#choose" data-node-id="0:13">
           Find your little sunshine
-        </motion.a>
+        </a>
 
         <div className="mobile-hero-rotated mobile-hero-final-leaf" data-node-id="0:15" aria-hidden="true">
           <div className="mobile-hero-image-base">
             <div className="mobile-hero-drift mobile-hero-drift-leaf">
-              <motion.div className="mobile-hero-image-motion" {...animated('leaf')}>
+              <div className="mobile-hero-image-motion">
                 <img src={lemonLeaf} width="1448" height="1086" alt="" />
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>

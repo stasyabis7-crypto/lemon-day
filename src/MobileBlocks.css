@@ -1,8 +1,3 @@
-.mobile-site { background: #fff; overflow: clip; font-family: 'Onest', system-ui, sans-serif; color: #27362c; }
-.desktop-notice { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 24px; text-align: center; background: #fff; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
-.desktop-notice h1 { max-width: 440px; margin: 4px 0 0; font-size: 32px; line-height: 1.15; letter-spacing: -1px; }
-.desktop-notice > img { width: 200px; height: 150px; object-fit: contain; }
-.desktop-notice p { margin: 0; font-size: 18px; line-height: 1.5; }
 .recipe-artwork { width: 100%; height: 100%; position: relative; overflow: hidden; }
 .recipe-artwork-inner { position: absolute; inset: 0; transform: rotate(180deg); }
 .recipe-artwork img { position: absolute; max-width: none; pointer-events: none; }
@@ -36,8 +31,8 @@
   .mobile-challenge-choices { position: absolute; z-index: 2; left: 8.2051282%; top: 47.5609756%; width: 83.5897436%; display: grid; gap: 4.1025641cqw; }
   .mobile-challenge-choice { position: relative; display: flex; align-items: center; gap: 8.2781457%; height: 19.4871795cqw; padding: 0 3.6809816%; border-radius: 999px; background: #fff; overflow: hidden; cursor: pointer; }
   .mobile-challenge-choice > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
-  .challenge-checkbox { display: block; flex: 0 0 17.2185430%; aspect-ratio: 1; border-radius: 50%; background: #ffe1fe; pointer-events: none; }
-  .challenge-checkbox img { width: 100%; height: 100%; }
+  .challenge-checkbox { position: relative; display: block; flex: none; width: 13.3333333cqw; height: 13.3333333cqw; border-radius: 50%; background: #ffe1fe; pointer-events: none; }
+  .challenge-checkbox img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .mobile-challenge-choice[data-checked=true] .challenge-checkbox img { animation: challenge-tick .3s ease-out; }
   .challenge-progress { position: absolute; z-index: 4; left: 37.1794872%; top: 88.3468835%; width: 25.6410256%; height: 4.1025641cqw; overflow: hidden; border-radius: 999px; background: #fff; }
   .challenge-progress span { display: block; width: 0; height: 100%; background: #ff42d0; border-radius: inherit; }

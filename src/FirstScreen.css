@@ -1,0 +1,11 @@
+#root { display: contents; }
+.mobile-site { display: none; background: #fff; overflow: clip; font-family: 'Onest', system-ui, sans-serif; color: #27362c; }
+.desktop-notice { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 24px; text-align: center; background: #fff; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
+.desktop-notice h1 { max-width: 440px; margin: 4px 0 0; font-size: 32px; line-height: 1.15; letter-spacing: -1px; }
+.desktop-notice > img { width: 200px; height: 150px; object-fit: contain; }
+.desktop-notice p { margin: 0; font-size: 18px; line-height: 1.5; }
+@media (max-width: 767px) {
+  html { scroll-padding-top: 0; }
+  .mobile-site { display: block; }
+  .desktop-notice { display: none; }
+}

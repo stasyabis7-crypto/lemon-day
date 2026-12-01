@@ -23,7 +23,6 @@
     z-index: 1;
     width: 100%;
     height: 100svh;
-    height: 100dvh;
     overflow: hidden;
     background: #fff;
     container-type: size;
@@ -61,11 +60,44 @@
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  .mobile-hero[data-live="true"] .mobile-hero-drift-date { animation: hero-drift-date 4.8s ease-in-out var(--hero-motion-delay) infinite; }
-  .mobile-hero[data-live="true"] .mobile-hero-drift-face { animation: hero-drift-face 5.4s ease-in-out var(--hero-motion-delay) infinite; }
-  .mobile-hero[data-live="true"] .mobile-hero-drift-top { animation: hero-drift-top 4.4s ease-in-out var(--hero-motion-delay) infinite; }
-  .mobile-hero[data-live="true"] .mobile-hero-drift-leaf { animation: hero-drift-leaf 5.8s ease-in-out var(--hero-motion-delay) infinite; }
+  .mobile-hero-letter { animation: hero-letter-enter .20283s ease-out var(--letter-delay) backwards; }
+  .mobile-hero-word-day .mobile-hero-letter { animation-duration: .230769s; }
+  .mobile-hero-caption { animation: hero-caption-enter .27s ease-out .04s backwards; }
+  .mobile-hero-cta { animation: hero-button-enter .38s ease-in-out 1.175s backwards; }
+  .mobile-hero-cta:focus-visible { animation: none; }
+  .mobile-hero-straw { animation: hero-straw-enter .27s ease-out .9s backwards; }
+  .mobile-hero-lemon-date, .mobile-hero-lemon-face, .mobile-hero-lemon-top, .mobile-hero-final-leaf { animation: hero-citrus-enter 1.35s cubic-bezier(.22, 1, .36, 1) .17s backwards; }
+  .mobile-hero-lemon-date { --enter-x: -180; --enter-y: 60; --enter-rotate: -30deg; }
+  .mobile-hero-lemon-face { --enter-x: 180; --enter-y: -45; --enter-rotate: .5rad; }
+  .mobile-hero-lemon-top { --enter-x: -100; --enter-y: -70; --enter-rotate: -.5rad; }
+  .mobile-hero-final-leaf { --enter-x: 120; --enter-y: -70; --enter-rotate: .25rad; }
+  .mobile-hero-drift-date { animation: hero-drift-date 4.8s ease-in-out .17s infinite; }
+  .mobile-hero-drift-face { animation: hero-drift-face 5.4s ease-in-out .17s infinite; }
+  .mobile-hero-drift-top { animation: hero-drift-top 4.4s ease-in-out .17s infinite; }
+  .mobile-hero-drift-leaf { animation: hero-drift-leaf 5.8s ease-in-out .17s infinite; }
   .mobile-hero[data-visible="false"] .mobile-hero-drift { animation-play-state: paused; }
+}
+@keyframes hero-letter-enter {
+  from { opacity: 0; transform: translateY(calc(var(--hero-unit) * 30)) rotate(-7deg) scale(.86); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-caption-enter {
+  from { opacity: 0; transform: translateY(calc(var(--hero-unit) * -14)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-button-enter {
+  0% { opacity: 0; transform: translateY(calc(var(--hero-unit) * 44)) scale(.96); }
+  65% { opacity: 1; transform: translateY(calc(var(--hero-unit) * -5)) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hero-straw-enter {
+  0% { opacity: 0; transform: translate(calc(var(--hero-unit) * 66), calc(var(--hero-unit) * -74)) rotate(28deg); }
+  70% { opacity: 1; transform: translate(calc(var(--hero-unit) * -2), calc(var(--hero-unit) * 3)) rotate(-3deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hero-citrus-enter {
+  from { opacity: 0; transform: translate(calc(var(--hero-unit) * var(--enter-x)), calc(var(--hero-unit) * var(--enter-y))) rotate(var(--enter-rotate)); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes hero-drift-date {
   0%, 100% { transform: translate(0, 0) rotate(0); }

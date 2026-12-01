@@ -1,12 +1,12 @@
-.success-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overflow: hidden; background: transparent; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
+.success-dialog { position: fixed; inset: var(--sheet-viewport-top, 0px) 0 auto; width: 100%; height: var(--sheet-viewport-height, 100%); max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overflow: clip; background: transparent; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
 .success-dialog[open] { display: flex; align-items: flex-end; }
-.success-dialog::backdrop { background: #314cd9a6; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.success-card { position: relative; z-index: 1; flex: none; width: 100%; max-height: 96svh; max-height: 96dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 38px 24px max(26px, env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; background: #fff; text-align: center; box-shadow: 0 -12px 60px #15258333; }
+.success-dialog::backdrop { background: #314cd9b8; }
+.success-card { position: relative; z-index: 1; flex: none; width: 100%; max-height: calc(var(--sheet-viewport-height, 100svh) * .96); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 38px 24px max(26px, env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; background: #fff; text-align: center; box-shadow: 0 -12px 60px #15258333; }
 .success-grab { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 52px; touch-action: none; user-select: none; cursor: grab; }
 .success-handle { position: absolute; top: 12px; left: calc(50% - 22px); width: 44px; height: 5px; border-radius: 999px; background: #d9dbe4; }
 .success-close { position: absolute; top: 10px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #27362c; }
 .success-kicker { display: inline-flex; margin: 18px 0 0; padding: 6px 12px; border-radius: 999px; background: #eef1ff; color: #314cd9; font-size: 14px; font-weight: 700; line-height: 1.4; }
-.success-lemon { width: min(72vw, 300px); max-width: 100%; height: auto; max-height: 34dvh; margin: 12px auto 20px; object-fit: contain; }
+.success-lemon { width: min(72vw, 300px); max-width: 100%; height: auto; max-height: calc(var(--sheet-viewport-height, 100svh) * .34); margin: 12px auto 20px; object-fit: contain; }
 .success-card h2 { margin: 0 0 14px; color: #27362c; font-size: clamp(28px, 7.7vw, 38px); line-height: 1.12; font-weight: 700; letter-spacing: -1.2px; }
 .success-card > p:not(.success-kicker):not(.success-status) { margin: 0 auto 24px; max-width: 340px; color: #27362c; font-size: 17px; line-height: 1.5; }
 .success-share-prompt { display: block; margin-top: 12px; }

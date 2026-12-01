@@ -1,13 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import './App.css'
-import MobileHero from './MobileHero'
 import { MobileRecipes, MobileChallenge } from './MobileBlocks'
 import type { Recipe } from './recipes'
 import { PostcardSection } from './Postcards'
 import { readPostcardDraft } from './postcardData'
 import { pickLemonMood } from './lemonMoods'
 import type { LemonMood } from './lemonMoods'
-import lemonDate from './assets/web/hero/lemon-date-holographic.webp'
 
 const loadRecipeSheet = () => import('./RecipeSheet')
 const loadPostcardPreview = () => import('./PostcardPreviewSheet')
@@ -24,7 +21,7 @@ function App() {
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
-  if (!isMobile) return <main className="desktop-notice"><img src={lemonDate} width="200" height="150" alt="A lemon with a 30 November sticker" /><h1>Lemon Day is made for mobile</h1><p>Open Lemon Day on your phone</p></main>
+  if (!isMobile) return null
   return <MobilePage />
 }
 
@@ -87,12 +84,9 @@ function MobilePage() {
   const closePreview = useCallback(() => setPreview(false), [])
 
   return <>
-    <main id="top" className="mobile-site">
-      <MobileHero />
-      <MobileRecipes onOpen={setRecipe} />
-      <PostcardSection draft={draft} onChange={setDraft} onPreview={openPreview} />
-      <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={showReward} />
-    </main>
+    <MobileRecipes onOpen={setRecipe} />
+    <PostcardSection draft={draft} onChange={setDraft} onPreview={openPreview} />
+    <MobileChallenge values={challenge} onToggle={index => setChallenge(values => values.map((value, i) => i === index ? !value : value))} onCelebrate={showReward} />
     <Suspense fallback={null}>
       {preview && <PostcardPreviewSheet draft={draft} onBack={closePreview} onShared={markKindness} />}
       {recipe && <RecipeSheet recipe={recipe} onClose={closeRecipe} onMade={markRecipeMade} />}

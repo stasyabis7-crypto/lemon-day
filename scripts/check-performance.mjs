@@ -32,6 +32,15 @@ for (const component of ['RecipeSheet', 'PostcardPreviewSheet', 'ChallengeSucces
   assert(entry && entry[1].isDynamicEntry && !initial.has(entry[0]), `${component} must load separately from the first screen`)
 }
 const html = await readFile(join(root, 'dist/index.html'), 'utf8')
+const htmlGzip = gzipSync(html).length
+assert(htmlGzip <= 24 * 1024, 'First-screen HTML exceeds 24 KiB gzip')
+assert(html.includes('id="mobile-hero-title"') && html.includes('Find your little sunshine'), 'First screen must be visible before JavaScript loads')
+assert(html.includes('id="first-screen-styles"'), 'First-screen CSS must be inline')
+assert(!/<link\b[^>]*rel="stylesheet"/.test(html), 'An external stylesheet blocks the first paint')
+assert(!/<[^>]*class="mobile-hero[^"]*"[^>]*style="[^"]*opacity:\s*0/.test(html), 'The prerendered hero is hidden until JavaScript runs')
+assert((html.match(/class="mobile-hero"/g) ?? []).length === 1 && (html.match(/id="root"/g) ?? []).length === 1, 'First screen or interactive root is duplicated')
+const heroRule = html.match(/\.mobile-hero\{[^}]*--hero-unit[^}]*\}/)?.[0]
+assert(heroRule && [...heroRule.matchAll(/(?:^|;)height:([^;}]+)/g)].at(-1)?.[1] === '100svh', 'Hero must stay the same height when the address bar hides')
 for (const name of heroNames) assert(html.includes(manifest[`src/assets/web/hero/${name}.webp`].file), `Missing hero preload: ${name}`)
 assert(html.includes('/lemon-day/fonts/onest-regular.woff2') && html.includes('/lemon-day/fonts/onest-bold.woff2'), 'Missing base-aware font preloads')
-console.log('PASS: first-screen budgets, early hero/font loading, and separate modal chunks')
+console.log(`PASS: first-screen HTML (${htmlGzip} bytes gzip) paints without JavaScript or a CSS request; stable hero, asset budgets, and separate modal chunks`)
