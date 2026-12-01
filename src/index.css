@@ -20,7 +20,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--cream); }
 button, input, textarea, select { font: inherit; }
 fieldset { border: 0; padding: 0; margin: 0; }
-button, a { -webkit-tap-highlight-color: transparent; }
+button, a, label, input, textarea { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { color: inherit; }
 img, svg, canvas { display: block; max-width: 100%; }

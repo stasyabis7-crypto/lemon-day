@@ -51,9 +51,9 @@ export function PostcardSection({ draft, onChange, onPreview }: { draft: Postcar
       <motion.h2 className="postcard-section-heading" id="postcards-title" {...reveal}><img src={postcardHeading} width="353" height="126" alt="Send a little sunshine" /></motion.h2>
       <motion.fieldset className="postcard-design-field" {...reveal}>
         <legend>Design</legend>
-        <div className="postcard-designs">{postcardDesigns.map((design, index) => <motion.label className="postcard-design" key={design.src} whileTap={reduce ? undefined : { scale: .94, rotate: -8 }} transition={{ duration: .2, ease: 'easeOut' }}>
+        <div className="postcard-designs">{postcardDesigns.map((design, index) => <motion.label className="postcard-design" data-selected={draft.template === index} key={design.src} whileTap={reduce ? undefined : { scale: .94, rotate: -8 }} transition={{ duration: .2, ease: 'easeOut' }}>
           <input type="radio" name="postcard-design" checked={draft.template === index} onChange={() => onChange({ ...draft, template: index })} aria-label={design.label} />
-          <img src={design.thumbnail} alt="" width="98" height="147" loading="lazy" />
+          <img src={design.thumbnail} alt="" width="98" height="147" loading="lazy" draggable={false} />
         </motion.label>)}</div>
       </motion.fieldset>
       <motion.fieldset className="postcard-message-field" {...reveal}>
