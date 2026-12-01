@@ -21,7 +21,10 @@ export function initializeFirstScreen() {
     width = nextWidth
     hero.style.removeProperty('--hero-height')
     const height = hero.getBoundingClientRect().height
-    if (height > 0) hero.style.setProperty('--hero-height', `${height}px`)
+    if (height > 0) {
+      hero.style.setProperty('--hero-height', `${height}px`)
+      root.style.setProperty('--hero-viewport-height', `${height}px`)
+    }
   }
   lockHeight()
   window.addEventListener('resize', lockHeight)

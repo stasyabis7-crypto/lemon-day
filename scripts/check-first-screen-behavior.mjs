@@ -15,7 +15,7 @@ function target(object={}) {
 function fixture(initialWidth=390,initialHeight=700,reducedMotion=false) {
  const dimensions={width:initialWidth,height:initialHeight}
  const properties=new Map()
- const root={dataset:{},scrollHeight:7000,get clientWidth(){return dimensions.width}}
+ const root={dataset:{},style:{setProperty:(name,value)=>properties.set(name,value)},scrollHeight:7000,get clientWidth(){return dimensions.width}}
  const hero={style:{setProperty:(name,value)=>properties.set(name,value),removeProperty:name=>properties.delete(name)},getBoundingClientRect(){return{width:dimensions.width<=767?dimensions.width:0,height:dimensions.width>767?0:hasPinnedHeight&&properties.has('--hero-height')?parseFloat(properties.get('--hero-height')):dimensions.height}}}
  const button=target(),frames=new Map(),positions=[]
  let frameId=0

@@ -1,5 +1,5 @@
 #root { display: contents; }
-.mobile-site { display: none; background: #fff; overflow: clip; font-family: 'Onest', system-ui, sans-serif; color: #27362c; }
+.mobile-site { --banner-radius: calc(8.2051282cqw + min(12.3076923cqw, calc(var(--hero-viewport-height, 100svh) * .0550458716))); display: none; background: #fff; overflow: clip; font-family: 'Onest', system-ui, sans-serif; color: #27362c; }
 .desktop-notice { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 24px; text-align: center; background: #fff; color: #27362c; font-family: 'Onest', system-ui, sans-serif; }
 .desktop-notice h1 { max-width: 440px; margin: 4px 0 0; font-size: 32px; line-height: 1.15; letter-spacing: -1px; }
 .desktop-notice > img { width: 200px; height: 150px; object-fit: contain; }

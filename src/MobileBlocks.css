@@ -24,7 +24,7 @@
   .mobile-recipe-cups .mobile-recipe-photo { left: 2.3076923%; top: 72.0619658%; width: 121.7948718%; aspect-ratio: 1; }
   .mobile-recipe-cups .mobile-recipe-button { top: 94.8717949%; }
   .mobile-challenge-shell { position: relative; width: 100%; padding-bottom: 0; background: #fff; container-type: inline-size; }
-  .mobile-challenge { position: relative; isolation: isolate; width: 100%; aspect-ratio: 390 / 738; border-radius: 20.5128205cqw 20.5128205cqw 0 0; background: #314cd9; }
+  .mobile-challenge { position: relative; isolation: isolate; width: 100%; aspect-ratio: 390 / 738; border-radius: var(--banner-radius) var(--banner-radius) 0 0; background: #314cd9; }
   .mobile-challenge-title { position: absolute; z-index: 1; left: 4.6153846%; top: 7.7235772%; width: 90.5128205%; margin: 0; }
   .mobile-challenge-title img { width: 100%; height: auto; }
   .mobile-challenge-caption { position: absolute; z-index: 1; left: 0; top: 34.9593496%; width: 100%; margin: 0; color: #fff; font-size: 5.1282051cqw; line-height: 1.3; text-align: center; }

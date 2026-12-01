@@ -10,9 +10,7 @@ import './MobileHero.css'
 export default function MobileHero() {
   return (
     <section className="mobile-hero" aria-labelledby="mobile-hero-title">
-      <svg className="mobile-hero-backdrop" viewBox="0 0 390 872" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H390V634A105 105 0 0 1 285 739H133C61.1364 739 2.28239 796.1106 .122054 867.942L0 872V0Z" fill="#314cd9" />
-      </svg>
+      <div className="mobile-hero-backdrop" aria-hidden="true" />
       <div className="mobile-hero-blue" data-node-id="0:5">
         <div className="mobile-hero-straw-position" aria-hidden="true">
           <div className="mobile-hero-straw" data-node-id="0:6">
