@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const { base } = await resolveConfig({ root }, 'build')
 // Vite resolves image URLs identically for this build-time render and the
 // client build. This component has no browser APIs or runtime dependencies.
-const result = await build({ root, configFile: false, base, plugins: [react()], logLevel: 'silent', build: { ssr: 'src/FirstScreen.tsx', write: false, minify: false } })
+const result = await build({ root, configFile: false, base, plugins: [react()], logLevel: 'silent', build: { ssr: 'src/firstScreenEntry.ts', write: false, minify: false } })
 const entry = result.output.find(chunk => chunk.type === 'chunk' && chunk.isEntry)
 assert(entry, 'Missing first-screen render entry')
 const tempRoot = join(root, 'node_modules/.tmp')
@@ -21,9 +21,9 @@ let markup
 try {
   const modulePath = join(temp, 'render.mjs')
   await writeFile(modulePath, entry.code)
-  const { default: FirstScreen } = await import(pathToFileURL(modulePath).href)
+  const { default: FirstScreen, initializeFirstScreen } = await import(pathToFileURL(modulePath).href)
   // The HTML head already contains mobile-only image preloads.
-  markup = renderToStaticMarkup(createElement(FirstScreen)).replace(/<link\b[^>]*rel="preload"[^>]*\/>/g, '')
+  markup = renderToStaticMarkup(createElement(FirstScreen)).replace(/<link\b[^>]*rel="preload"[^>]*\/>/g, '') + `<script>(${initializeFirstScreen.toString()})()</script>`
 } finally {
   await rm(temp, { recursive: true, force: true })
 }

@@ -24,7 +24,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { color: inherit; }
 img, svg, canvas { display: block; max-width: 100%; }
-:focus-visible { outline: 3px solid #8BBE5A; outline-offset: 3px; }
+:focus { outline: none; }
+:where(html:not([data-input="pointer"])) :focus-visible { outline: 3px solid #8BBE5A; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

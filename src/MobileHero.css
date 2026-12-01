@@ -22,7 +22,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 100svh;
+    height: var(--hero-height, 100svh);
     overflow: hidden;
     background: #fff;
     container-type: size;
@@ -51,7 +51,7 @@
   .mobile-hero-lemon-top { z-index: 6; top: -19.9052774%; left: calc(50.6410256% - var(--hero-unit) * 351.81); width: calc(var(--hero-unit) * 334.645); aspect-ratio: 334.645 / 409.603; }
   .mobile-hero-lemon-top .mobile-hero-image-base { width: 109.9508434%; height: 67.3723093%; transform: matrix(-.1704745442, .9853621125, -.9853621125, -.1704745442, 0, 0); }
   .mobile-hero-cta { position: absolute; z-index: 7; left: 8.2051282%; top: 82.6792963%; width: 83.5897436%; height: calc(var(--hero-unit) * 96); display: flex; justify-content: center; align-items: center; padding: 0; border: 0; border-radius: 999px; background: #faed7c; color: #27362c; font-family: 'Onest', sans-serif; font-size: max(14px, calc(var(--hero-unit) * 20)); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; white-space: nowrap; }
-  .mobile-hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+  :where(html:not([data-input="pointer"])) .mobile-hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
   .mobile-hero-cta:active { background: #fff5a5; }
   .mobile-hero-final-leaf { z-index: 8; left: calc(50.6410256% + var(--hero-unit) * 63.5); top: 55.7510149%; width: calc(var(--hero-unit) * 470.53); aspect-ratio: 470.53 / 507.986; }
   .mobile-hero-final-leaf .mobile-hero-image-base { width: 86.9929654%; height: 60.4339490%; transform: matrix(-.5000000596, -.8660253882, .8660253882, -.5000000596, 0, 0); }
@@ -64,7 +64,7 @@
   .mobile-hero-word-day .mobile-hero-letter { animation-duration: .230769s; }
   .mobile-hero-caption { animation: hero-caption-enter .27s ease-out .04s backwards; }
   .mobile-hero-cta { animation: hero-button-enter .38s ease-in-out 1.175s backwards; }
-  .mobile-hero-cta:focus-visible { animation: none; }
+  :where(html:not([data-input="pointer"])) .mobile-hero-cta:focus-visible { animation: none; }
   .mobile-hero-straw { animation: hero-straw-enter .27s ease-out .9s backwards; }
   .mobile-hero-lemon-date, .mobile-hero-lemon-face, .mobile-hero-lemon-top, .mobile-hero-final-leaf { animation: hero-citrus-enter 1.35s cubic-bezier(.22, 1, .36, 1) .17s backwards; }
   .mobile-hero-lemon-date { --enter-x: -180; --enter-y: 60; --enter-rotate: -30deg; }

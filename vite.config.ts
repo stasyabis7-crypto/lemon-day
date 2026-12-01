@@ -13,8 +13,8 @@ export default defineConfig({
       order: 'pre',
       async handler(html, context) {
         if (!context.server) return html
-        const { default: FirstScreen } = await context.server.ssrLoadModule('/src/FirstScreen.tsx')
-        const markup = renderToStaticMarkup(createElement(FirstScreen)).replace(/<link\b[^>]*rel="preload"[^>]*\/>/g, '')
+        const { default: FirstScreen, initializeFirstScreen } = await context.server.ssrLoadModule('/src/firstScreenEntry.ts')
+        const markup = renderToStaticMarkup(createElement(FirstScreen)).replace(/<link\b[^>]*rel="preload"[^>]*\/>/g, '') + `<script>(${initializeFirstScreen.toString()})()</script>`
         const styles = (await Promise.all(['index.css', 'FirstScreen.css', 'MobileHero.css'].map(name => readFile(new URL(`./src/${name}`, import.meta.url), 'utf8')))).join('\n').replaceAll("url('/fonts/", `url('${context.server.config.base}fonts/`)
         return html.replace('<!--first-screen-->', markup).replace('</head>', `<style id="first-screen-styles">${styles}</style></head>`)
       },

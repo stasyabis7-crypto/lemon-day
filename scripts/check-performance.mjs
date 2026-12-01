@@ -40,7 +40,7 @@ assert(!/<link\b[^>]*rel="stylesheet"/.test(html), 'An external stylesheet block
 assert(!/<[^>]*class="mobile-hero[^"]*"[^>]*style="[^"]*opacity:\s*0/.test(html), 'The prerendered hero is hidden until JavaScript runs')
 assert((html.match(/class="mobile-hero"/g) ?? []).length === 1 && (html.match(/id="root"/g) ?? []).length === 1, 'First screen or interactive root is duplicated')
 const heroRule = html.match(/\.mobile-hero\{[^}]*--hero-unit[^}]*\}/)?.[0]
-assert(heroRule && [...heroRule.matchAll(/(?:^|;)height:([^;}]+)/g)].at(-1)?.[1] === '100svh', 'Hero must stay the same height when the address bar hides')
+assert(heroRule && [...heroRule.matchAll(/(?:^|;)height:([^;}]+)/g)].at(-1)?.[1] === 'var(--hero-height,100svh)', 'Hero must use its captured pixel height when the address bar hides')
 for (const name of heroNames) assert(html.includes(manifest[`src/assets/web/hero/${name}.webp`].file), `Missing hero preload: ${name}`)
 assert(html.includes('/lemon-day/fonts/onest-regular.woff2') && html.includes('/lemon-day/fonts/onest-bold.woff2'), 'Missing base-aware font preloads')
 console.log(`PASS: first-screen HTML (${htmlGzip} bytes gzip) paints without JavaScript or a CSS request; stable hero, asset budgets, and separate modal chunks`)
