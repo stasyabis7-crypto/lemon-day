@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { m as motion, useReducedMotion } from 'motion/react'
-import { imageShareData, shareImage } from './sharing'
+import { downloadImage, imageShareData, shareImage, sharesImageOnly } from './sharing'
 import { renderLemonReward } from './postcardImage'
 import { moodPhrase } from './lemonMoods'
 import type { LemonMood } from './lemonMoods'
@@ -16,6 +16,7 @@ export default function ChallengeSuccess({ mood, onClose, onShared }: { mood: Le
   const [file, setFile] = useState<File | null>(null)
   const [imageReady, setImageReady] = useState(false)
   const reduce = useReducedMotion()
+  const imageOnly = sharesImageOnly()
   useEffect(() => {
     let cancelled = false
     const timer = window.setTimeout(() => {
@@ -30,7 +31,14 @@ export default function ChallengeSuccess({ mood, onClose, onShared }: { mood: Le
     setBusy(true); setStatus(''); setFallback('')
     try {
       const result = await shareImage(file, 'lemon', mood)
-      if (result === 'shared') { setStatus('Your mood is on its way!'); onShared() }
+      if (result === 'shared' || result === 'shared-image-and-copied' || result === 'shared-image') onShared()
+      if (result === 'shared') setStatus('Your mood image is on its way!')
+      if (result === 'shared-image-and-copied') setStatus('Your mood image was shared. Paste the copied message and link as a caption')
+      if (result === 'shared-image') {
+        const data = imageShareData(file, 'lemon', mood)
+        setStatus('Your mood image was shared. Copy this message and link to send with it')
+        setFallback(`${data.text}\n${data.url}`)
+      }
       if (result === 'saved-and-copied') setStatus('Your mood image is saved. The message and link are copied — send them together')
       if (result === 'saved') {
         const data = imageShareData(file, 'lemon', mood)
@@ -51,7 +59,8 @@ export default function ChallengeSuccess({ mood, onClose, onShared }: { mood: Le
       <motion.img className="success-lemon" src={mood.image} width="1254" height="1254" alt={mood.alt} decoding="async" onLoad={() => setImageReady(true)} initial={false} animate={{ opacity: imageReady ? 1 : 0, y: imageReady ? 0 : 12, scale: imageReady ? 1 : .98 }} transition={{ duration: reduce ? 0 : .45, ease: [.22, 1, .36, 1] }} />
       <h2 id="success-title">Today you’re {moodPhrase(mood)}</h2>
       <p id="success-message">{mood.description}<span className="success-share-prompt">Share your mood and brighten someone’s day</span></p>
-      <button className="success-share" type="button" disabled={!file || busy || closing} onClick={share}>{file ? 'Share my mood' : 'Preparing your mood…'}</button>
+      <button className="success-share" type="button" disabled={!file || busy || closing} onClick={share}>{file ? imageOnly ? 'Share image & copy link' : 'Share my mood' : 'Preparing your mood…'}</button>
+      <button className="success-download" type="button" disabled={!file || closing} onClick={() => { if (file) { downloadImage(file); setStatus('Your mood image is saved as a PNG') } }}>Download PNG</button>
       <p className="success-status" role="status">{status}</p>
       {fallback && <textarea className="share-fallback" aria-label="Message and link to copy" readOnly value={fallback} onFocus={event => event.target.select()} />}
     </div>

@@ -3,7 +3,7 @@ import { useBottomSheet } from './useBottomSheet'
 import { postcardDesigns, postcardText } from './postcardData'
 import type { PostcardDraft } from './postcardData'
 import { renderPostcard } from './postcardImage'
-import { downloadImage, shareImage, imageShareData } from './sharing'
+import { downloadImage, shareImage, imageShareData, sharesImageOnly } from './sharing'
 import './Postcards.css'
 
 export default function PostcardPreviewSheet({ draft, onBack, onShared }: { draft: PostcardDraft; onBack: () => void; onShared: () => void }) {
@@ -15,6 +15,7 @@ export default function PostcardPreviewSheet({ draft, onBack, onShared }: { draf
   const [backgroundReady, setBackgroundReady] = useState(false)
   const [size, setSize] = useState(() => ({ width: window.innerWidth, height: window.innerHeight * .96 }))
   const panel = useRef<HTMLDivElement>(null)
+  const imageOnly = sharesImageOnly()
   const { dialogRef, closing, opened, requestClose, grabProps, panelStyle } = useBottomSheet(onBack)
   useEffect(() => {
     const element = panel.current
@@ -40,7 +41,14 @@ export default function PostcardPreviewSheet({ draft, onBack, onShared }: { draf
     setBusy(true); setStatus(''); setFallback('')
     try {
       const result = await shareImage(file, 'postcard')
-      if (result === 'shared') { setStatus('A little sunshine, on its way!'); onShared() }
+      if (result === 'shared' || result === 'shared-image-and-copied' || result === 'shared-image') onShared()
+      if (result === 'shared') setStatus('A little sunshine, on its way!')
+      if (result === 'shared-image-and-copied') setStatus('Your postcard image was shared. Paste the copied message and link as a caption')
+      if (result === 'shared-image') {
+        const data = imageShareData(file, 'postcard')
+        setStatus('Your postcard image was shared. Copy this message and link to send with it')
+        setFallback(`${data.text}\n${data.url}`)
+      }
       if (result === 'saved-and-copied') setStatus('PNG downloaded. Your message and link are copied — paste them with the image.')
       if (result === 'saved') {
         const data = imageShareData(file, 'postcard')
@@ -59,7 +67,7 @@ export default function PostcardPreviewSheet({ draft, onBack, onShared }: { draf
     <div className="postcard-page-bottom">
       <div className="postcard-page-status" role="status">{error || status || (!file ? 'Preparing your postcard…' : '')}</div>
       {fallback && <textarea className="share-fallback" aria-label="Message and link to copy" value={fallback} readOnly onFocus={event => event.target.select()} />}
-      <div className="postcard-page-actions"><button type="button" disabled={!file || busy} onClick={share}>Share postcard</button><button type="button" disabled={!file} onClick={() => { if (file) { downloadImage(file); setStatus('Your sunshine is saved as a PNG.') } }}>Download PNG</button></div>
+      <div className="postcard-page-actions"><button type="button" disabled={!file || busy} onClick={share}>{imageOnly ? 'Share image & copy link' : 'Share postcard'}</button><button type="button" disabled={!file} onClick={() => { if (file) { downloadImage(file); setStatus('Your sunshine is saved as a PNG.') } }}>Download PNG</button></div>
     </div>
     </div>
   </dialog>

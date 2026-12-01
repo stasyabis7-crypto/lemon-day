@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "optimize:assets": "node scripts/optimize-assets.mjs",
     "check:performance": "node scripts/check-performance.mjs && node scripts/check-first-screen-behavior.mjs",
+    "check:sharing": "node --disable-warning=ExperimentalWarning scripts/check-sharing.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
